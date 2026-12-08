@@ -1,1062 +1,374 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amrit Raj Garg | Cybersecurity Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Reset & Base Styles */
-        :root {
-            --bg-dark: #0b0f17;
-            --bg-card: #111827;
-            --bg-darker: #05080f;
-            --accent: #00f7ff;
-            --accent-dim: rgba(0, 247, 255, 0.1);
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --font-main: 'Inter', sans-serif;
-            --font-mono: 'Fira Code', monospace;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-main);
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-image: 
-                linear-gradient(rgba(11, 15, 23, 0.97), rgba(11, 15, 23, 0.97)),
-                linear-gradient(rgba(0, 247, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 247, 255, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 40px 40px, 40px 40px;
-        }
-
-        /* Utilities */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .section-title::before {
-            content: '//';
-            color: var(--accent);
-            font-family: var(--font-mono);
-        }
-
-        .section-title::after {
-            content: '';
-            flex-grow: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
-            opacity: 0.3;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: 0.3s ease;
-        }
-
-        /* Navigation */
-        .navbar {
-            background-color: rgba(11, 15, 23, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            padding: 1rem 0;
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: var(--font-mono);
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Mobile Menu */
-        .hamburger {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--text-main);
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 180px 0 100px;
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .hero-tag {
-            font-family: var(--font-mono);
-            color: var(--accent);
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-            background: var(--accent-dim);
-            padding: 5px 12px;
-            border-radius: 4px;
-            border: 1px solid rgba(0, 247, 255, 0.2);
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            font-weight: 800;
-            background: linear-gradient(to right, #fff, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            padding: 14px 32px;
-            background: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            font-family: var(--font-mono);
-            font-weight: 600;
-            border-radius: 4px;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            box-shadow: 0 0 10px rgba(0, 247, 255, 0.1);
-            cursor: pointer;
-        }
-
-        .cta-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 100%;
-            background: var(--accent);
-            z-index: -1;
-            transition: 0.3s ease;
-        }
-
-        .cta-btn:hover::before {
-            width: 100%;
-        }
-
-        .cta-btn:hover {
-            color: var(--bg-dark);
-            box-shadow: 0 0 20px rgba(0, 247, 255, 0.4);
-        }
-
-        /* Terminal Widget */
-        .terminal-box {
-            background: #000;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 20px;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            color: #0f0; /* Classic terminal green */
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            max-width: 500px;
-            margin-top: 2rem;
-            position: relative;
-        }
-
-        .terminal-header {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 10px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        .red { background: #ff5f56; }
-        .yellow { background: #ffbd2e; }
-        .green { background: #27c93f; }
-
-        .terminal-content p {
-            margin-bottom: 8px;
-            opacity: 0; /* Hidden initially for animation */
-            animation: fadeIn 0.5s forwards;
-        }
-        
-        .terminal-content p:nth-child(1) { animation-delay: 0.2s; }
-        .terminal-content p:nth-child(2) { animation-delay: 1.2s; }
-        .terminal-content p:nth-child(3) { animation-delay: 2.2s; }
-
-        .cursor {
-            display: inline-block;
-            width: 8px;
-            height: 15px;
-            background: #0f0;
-            animation: blink 1s infinite;
-            vertical-align: middle;
-        }
-
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        @keyframes fadeIn { to { opacity: 1; } }
-
-        /* Sections General */
-        section {
-            padding: 80px 0;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 2rem;
-            border-radius: 8px;
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: 0.4s ease;
-        }
-
-        .skill-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .skill-icon {
-            font-size: 2rem;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-        }
-
-        .skill-card h3 {
-            margin-bottom: 1rem;
-            font-size: 1.25rem;
-        }
-
-        .skill-list {
-            list-style: none;
-        }
-
-        .skill-list li {
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .skill-list li::before {
-            content: '>';
-            color: var(--accent);
-            margin-right: 10px;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-        }
-
-        /* Education */
-        .education-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 2.5rem;
-            max-width: 900px;
-            margin: 0 auto; /* Center the card */
-            transition: 0.3s;
-            border-left: 4px solid var(--accent); /* distinct style */
-        }
-
-        .education-card:hover {
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border-color: rgba(0, 247, 255, 0.3);
-            background: linear-gradient(145deg, var(--bg-card), rgba(0, 247, 255, 0.02));
-        }
-
-        .edu-header {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            padding-bottom: 1.5rem;
-        }
-
-        .edu-icon {
-            font-size: 2.5rem;
-            color: var(--accent);
-            background: rgba(0, 247, 255, 0.1);
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-        }
-
-        .edu-details {
-            flex-grow: 1;
-        }
-
-        .edu-degree {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 5px;
-        }
-
-        .edu-uni {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-
-        .edu-year {
-            font-size: 0.9rem;
-            color: var(--accent);
-            font-family: var(--font-mono);
-        }
-
-        .edu-focus h4 {
-            color: var(--text-main);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-
-        .focus-list {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .focus-list li {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .focus-list li::before {
-            content: '•';
-            color: var(--accent);
-        }
-
-        /* AI SOC Section */
-        .soc-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            background: var(--bg-darker);
-            border: 1px solid rgba(0, 247, 255, 0.1);
-            border-radius: 12px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .soc-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--bg-darker), var(--accent), var(--bg-darker));
-        }
-
-        .soc-interface {
-            font-family: var(--font-mono);
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .soc-input-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .soc-input {
-            flex-grow: 1;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--accent);
-            padding: 12px 16px;
-            border-radius: 4px;
-            font-family: var(--font-mono);
-            font-size: 1rem;
-        }
-        
-        .soc-input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 10px rgba(0, 247, 255, 0.1);
-        }
-
-        .soc-output {
-            background: #000;
-            border: 1px solid #333;
-            border-radius: 4px;
-            padding: 20px;
-            min-height: 150px;
-            color: #0f0;
-            white-space: pre-wrap;
-            position: relative;
-        }
-        
-        .soc-output.loading::after {
-            content: 'Scanning databases...';
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            animation: blink 1s infinite;
-        }
-
-        /* Projects */
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            border-color: rgba(0, 247, 255, 0.3);
-            background: linear-gradient(145deg, var(--bg-card), rgba(0, 247, 255, 0.03));
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1.5rem;
-        }
-
-        .folder-icon {
-            color: var(--accent);
-            font-size: 2.5rem;
-        }
-
-        .project-links a {
-            color: var(--text-main);
-            font-size: 1.2rem;
-            margin-left: 15px;
-        }
-
-        .project-links a:hover {
-            color: var(--accent);
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--text-main);
-        }
-
-        .project-desc {
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            font-size: 1rem;
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--accent);
-        }
-
-        /* Currently Exploring */
-        .exploring-section {
-            background: var(--bg-darker);
-            border-top: 1px solid rgba(255,255,255,0.05);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .exploring-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .exploring-item {
-            display: flex;
-            align-items: center;
-            background: rgba(255,255,255,0.02);
-            padding: 1rem 1.5rem;
-            border-radius: 6px;
-            border-left: 3px solid var(--accent);
-        }
-
-        .exploring-item i {
-            color: var(--accent);
-            margin-right: 15px;
-        }
-
-        /* Contact */
-        .contact-box {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-box p {
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-
-        .social-btns {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-family: var(--font-mono);
-            border-top: 1px solid rgba(255,255,255,0.05);
-            background: var(--bg-darker);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .navbar { padding: 1rem 20px; }
-            .nav-links { display: none; } /* Simplified for this static demo, usually add JS toggle */
-            .hamburger { display: block; }
-            .hero { padding-top: 140px; }
-            .soc-input-group { flex-direction: column; }
-            .cta-btn { width: 100%; text-align: center; }
-            
-            .edu-header {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-            .edu-icon {
-                margin-bottom: 15px;
-            }
-            .focus-list {
-                justify-content: center;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- NAVIGATION -->
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="#" class="logo">AMRIT<span>.</span></a>
-            <ul class="nav-links">
-                <li><a href="#about"><span style="color:var(--accent)">01.</span> About</a></li>
-                <li><a href="#skills"><span style="color:var(--accent)">02.</span> Skills</a></li>
-                <li><a href="#education"><span style="color:var(--accent)">03.</span> Education</a></li>
-                <li><a href="#ai-hub"><span style="color:var(--accent)">04.</span> AI Ops</a></li>
-                <li><a href="#projects"><span style="color:var(--accent)">05.</span> Projects</a></li>
-                <li><a href="#contact"><span style="color:var(--accent)">06.</span> Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-tag">Cybersecurity Student</div>
-                <h1>Breaking Systems.<br>Securing Networks.</h1>
-                <p>I am an ethical hacking enthusiast and network security learner focused on understanding how real-world systems are attacked to build stronger defenses.</p>
-                <a href="#skills" class="cta-btn">Explore My Skills</a>
-
-                <!-- TERMINAL WIDGET -->
-                <div class="terminal-box">
-                    <div class="terminal-header">
-                        <div class="dot red"></div>
-                        <div class="dot yellow"></div>
-                        <div class="dot green"></div>
-                    </div>
-                    <div class="terminal-content">
-                        <p><span style="color: #fff">user@amrit:~$</span> ./status.sh</p>
-                        <p>> Current Status: <span style="color:var(--accent)">Learning Cybersecurity</span></p>
-                        <p>> Focus: <span style="color:var(--accent)">Ethical Hacking & Network Defense</span></p>
-                        <p>> Mode: <span style="color:var(--accent)">Always Curious</span><span class="cursor"></span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">Background & Focus</h2>
-            <div style="max-width: 800px; color: var(--text-muted); font-size: 1.1rem;">
-                <p style="margin-bottom: 20px;">
-                    Hello! I'm <strong>Amrit Raj Garg</strong>, a Computer Science student at <strong>UPES Dehradun</strong>. Unlike the typical development path, my passion lies in the darker corners of computing—understanding how things break.
-                </p>
-                <p>
-                    My interests revolve around web vulnerabilities, OSINT techniques, and network security mechanisms. I actively spend my time in labs and hands-on challenges, adopting an "attacker mindset" to better understand how to harden systems against real-world threats.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Arsenal</h2>
-            <div class="skills-grid">
-                <!-- Card 1 -->
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-shield-halved"></i></div>
-                    <h3>Cybersecurity</h3>
-                    <ul class="skill-list">
-                        <li>Network Security Fundamentals</li>
-                        <li>Web App Security (Basics)</li>
-                        <li>OWASP Top 10 Awareness</li>
-                        <li>OSINT Techniques</li>
-                    </ul>
-                </div>
-                <!-- Card 2 -->
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
-                    <h3>Systems & Networks</h3>
-                    <ul class="skill-list">
-                        <li>Linux Administration</li>
-                        <li>TCP/IP & Protocols</li>
-                        <li>Packet Analysis</li>
-                        <li>Virtualization</li>
-                    </ul>
-                </div>
-                <!-- Card 3 -->
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-terminal"></i></div>
-                    <h3>Security Tools</h3>
-                    <ul class="skill-list">
-                        <li>Nmap</li>
-                        <li>Wireshark</li>
-                        <li>Burp Suite (Basic)</li>
-                        <li>Metasploit (Learning)</li>
-                    </ul>
-                </div>
-                <!-- Card 4 -->
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-code"></i></div>
-                    <h3>Programming</h3>
-                    <ul class="skill-list">
-                        <li>Python (Scripting)</li>
-                        <li>Java</li>
-                        <li>SQL / MySQL</li>
-                        <li>HTML/CSS/JS</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EDUCATION SECTION -->
-    <section id="education">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="education-card">
-                <div class="edu-header">
-                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="edu-details">
-                        <h3 class="edu-degree">B.Tech (Hons.) in Computer Science & Engineering</h3>
-                        <p class="edu-uni">University of Petroleum and Energy Studies (UPES), Dehradun</p>
-                        <p class="edu-year">2023 – Present</p>
-                    </div>
-                </div>
-                <div class="edu-focus">
-                    <h4>Relevant Focus Areas:</h4>
-                    <ul class="focus-list">
-                        <li>Computer Networks</li>
-                        <li>Operating Systems</li>
-                        <li>Cybersecurity Fundamentals</li>
-                        <li>Cryptography Basics</li>
-                        <li>Data Structures & Algorithms</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI SOC SECTION -->
-    <section id="ai-hub">
-        <div class="container">
-            <h2 class="section-title">Threat Operations Center (Simulated)</h2>
-            <div class="soc-container">
-                <div style="margin-bottom: 20px;">
-                    <h3 style="color: var(--text-main); margin-bottom: 10px;">Interactive Threat Intelligence</h3>
-                    <p style="color: var(--text-muted);">Use the secure terminal below to simulate threat analysis. Try typing terms like <strong>"SQL"</strong>, <strong>"DDoS"</strong>, or <strong>"Phishing"</strong>.</p>
-                </div>
-                
-                <div class="soc-interface">
-                    <div class="soc-input-group">
-                        <input type="text" id="socInput" class="soc-input" placeholder="Enter a vulnerability (e.g. 'SQL Injection', 'DDoS') or leave empty for scenarios...">
-                        <button onclick="analyzeThreat()" class="cta-btn">Threat Intel Decoder</button>
-                        <button onclick="generateScenario()" class="cta-btn">Red Team Scenario</button>
-                    </div>
-                    <div class="soc-output" id="socOutput">> System Ready. Waiting for command input..._</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- LEARNING SECTION -->
-    <section class="exploring-section">
-        <div class="container">
-            <h2 class="section-title">Currently Exploring</h2>
-            <div class="exploring-list">
-                <div class="exploring-item">
-                    <i class="fas fa-bug"></i>
-                    <span>Web App Vulnerabilities & OWASP</span>
-                </div>
-                <div class="exploring-item">
-                    <i class="fas fa-wave-square"></i>
-                    <span>Network Traffic Analysis</span>
-                </div>
-                <div class="exploring-item">
-                    <i class="fas fa-flag"></i>
-                    <span>Capture The Flag (CTF) Challenges</span>
-                </div>
-                <div class="exploring-item">
-                    <i class="fas fa-lock"></i>
-                    <span>Linux Privilege Escalation</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title">Security Projects</h2>
-            
-            <!-- Featured Project -->
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="folder-icon"><i class="far fa-folder-open"></i></div>
-                    <div class="project-links">
-                        <a href="#" title="View Code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Zero Trust Enterprise Network</h3>
-                <p class="project-desc">
-                    A comprehensive project implementing a Zero Trust architecture for a secure enterprise network. Features include continuous access monitoring, strict identity verification, and real-time threat detection mechanisms to minimize lateral movement within the network.
-                </p>
-                <div class="tech-stack">
-                    <span>Network Security</span>
-                    <span>Access Control</span>
-                    <span>Threat Detection</span>
-                    <span>Monitoring</span>
-                </div>
-            </div>
-
-            <!-- Online Marketplace Project -->
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="folder-icon"><i class="far fa-folder-open"></i></div>
-                    <div class="project-links">
-                        <a href="#" title="View Code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Online Marketplace Webapp</h3>
-                <p class="project-desc">
-                    Developed a desktop-based Online Marketplace application using Java Swing for the user interface and MySQL for backend data storage. Implemented key features such as product listings, shopping cart, and checkout functionality. Used GitHub for version control and collaboration, managing code contributions, resolving merge conflicts, and tracking project progress.
-                </p>
-                <div class="tech-stack">
-                    <span>Java Swing</span>
-                    <span>MySQL</span>
-                    <span>GitHub</span>
-                </div>
-            </div>
-
-            <!-- Personal Portfolio -->
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="folder-icon"><i class="fas fa-laptop-code"></i></div>
-                    <div class="project-links">
-                        <a href="#" title="View Code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Personal Cybersecurity Portfolio</h3>
-                <p class="project-desc">
-                    The responsive, dark-themed portfolio website you are viewing right now. Built from scratch with a focus on cyber-aesthetics, it features a simulated terminal interface, interactive threat intelligence tools, and a clean, professional layout to showcase technical skills.
-                </p>
-                <div class="tech-stack">
-                    <span>HTML5</span>
-                    <span>CSS3</span>
-                    <span>JavaScript</span>
-                    <span>GitHub Pages</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" style="padding-bottom: 120px;">
-        <div class="container">
-            <h2 class="section-title" style="justify-content: center; text-align: center;">Let's Connect</h2>
-            <div class="contact-box">
-                <p>
-                    I am currently looking for opportunities to collaborate on security projects or internships. 
-                    Whether you have a question or just want to say hi, my inbox is open!
-                </p>
-                <div class="social-btns">
-                    <a href="https://in.linkedin.com/in/amritrajgarg" target="_blank" class="cta-btn">
-                        <i class="fab fa-linkedin"></i> LinkedIn
-                    </a>
-                    <a href="https://github.com/AmritRajGarg" target="_blank" class="cta-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>Designed & Built by Amrit Raj Garg</p>
-        <p style="margin-top: 5px; opacity: 0.6;">&copy; 2026</p>
-    </footer>
-
-    <!-- SCRIPT -->
-    <script>
-        // Animations
-        const revealElements = document.querySelectorAll('.skill-card, .project-card, .exploring-item');
-
-        const revealOnScroll = () => {
-            const windowHeight = window.innerHeight;
-            const elementVisible = 100;
-
-            revealElements.forEach((element) => {
-                const elementTop = element.getBoundingClientRect().top;
-                if (elementTop < windowHeight - elementVisible) {
-                    element.style.opacity = '1';
-                    element.style.transform = 'translateY(0)';
-                }
-            });
-        };
-
-        revealElements.forEach((el) => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.6s ease';
-        });
-
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll();
-
-        // Hamburger Menu
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-
-        hamburger.addEventListener('click', () => {
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.display = 'none';
-            } else {
-                navLinks.style.display = 'flex';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '70px';
-                navLinks.style.right = '20px';
-                navLinks.style.background = '#111827';
-                navLinks.style.padding = '20px';
-                navLinks.style.borderRadius = '8px';
-                navLinks.style.border = '1px solid #333';
-            }
-        });
-
-        // Simulated AI (Safe for GitHub)
-        
-        // Database of simulated responses
-        const threatDatabase = {
-            "sql": "THREAT DETECTED: SQL Injection (SQLi).\n\nMECHANISM: Malicious SQL queries are inserted into input fields to manipulate backend databases.\n\nMITIGATION: Use Prepared Statements (Parameterized Queries) and enforce strict input validation. Least Privilege Principle for DB access.",
-            "xss": "THREAT DETECTED: Cross-Site Scripting (XSS).\n\nMECHANISM: Attackers inject malicious scripts into trusted websites viewed by other users.\n\nMITIGATION: Implement Content Security Policy (CSP), escape untrusted data on output, and sanitize user inputs.",
-            "ddos": "THREAT DETECTED: Distributed Denial of Service (DDoS).\n\nMECHANISM: Flooding a target server with superfluous requests from a botnet to overload system resources.\n\nMITIGATION: Rate limiting, traffic analysis, Anycast network diffusion, and using WAF (Web Application Firewall) protection.",
-            "phishing": "THREAT DETECTED: Phishing Attack.\n\nMECHANISM: Social engineering technique using deceptive communications to steal sensitive data like login credentials.\n\nMITIGATION: User awareness training, MFA (Multi-Factor Authentication), and email filtering protocols (SPF, DKIM, DMARC).",
-            "mitm": "THREAT DETECTED: Man-in-the-Middle (MitM).\n\nMECHANISM: Attacker intercepts and possibly alters communication between two parties without their knowledge.\n\nMITIGATION: Use strong encryption (TLS/SSL) for all communications. Use VPNs on public networks.",
-            "zero": "ALERT: Zero-Day Vulnerability.\n\nMECHANISM: An exploit that targets a security flaw which is unknown to the software vendor or has no patch available.\n\nMITIGATION: Defense in depth, heuristic analysis, and rapid patch management protocols.",
-            "default": "ANALYZING INPUT...\n\n> Pattern recognized as potential heuristic anomaly.\n> Cross-referencing global threat intelligence feeds...\n> Recommendation: Isolate affected segment and initiate manual packet inspection.\n> Status: MONITORING."
-        };
-
-        const scenarios = [
-            "MISSION BRIEF: A financial institution reports unauthorized data egress on port 443. Traffic mimics HTTPS but packet size is anomalous. Your objective: Capture packets via Wireshark and identify the C2 server IP.",
-            "MISSION BRIEF: Red Team Op. Target is a legacy web server running Apache 2.4.49. Intelligence suggests it is vulnerable to Path Traversal. Objective: Locate the /etc/passwd file without triggering IDS.",
-            "MISSION BRIEF: Employee laptop compromised via spear-phishing. Malware is establishing persistence via Registry Keys. Objective: Analyze memory dump using Volatility to extract the payload.",
-            "MISSION BRIEF: IoT device firm reports hijacked cameras. Firmware analysis reveals default credentials 'admin:admin'. Objective: Write a script to scan the local subnet for vulnerable devices and patch them.",
-            "MISSION BRIEF: Ransomware detected on the HR subnet. File extensions changing to '.locked'. Objective: Isolate the VLAN immediately and identify the propagation vector (SMB/RDP)."
-        ];
-
-        function analyzeThreat() {
-            const inputField = document.getElementById('socInput');
-            const outputArea = document.getElementById('socOutput');
-            const term = inputField.value.toLowerCase().trim();
-            
-            if (!term) {
-                outputArea.textContent = "> ERROR: Please enter a vulnerability or term to analyze.";
-                return;
-            }
-
-            outputArea.classList.add('loading');
-            outputArea.textContent = ''; 
-
-            // Simulate network delay
-            setTimeout(() => {
-                outputArea.classList.remove('loading');
-                
-                // Simple keyword matching
-                let response = threatDatabase.default;
-                for (const key in threatDatabase) {
-                    if (term.includes(key)) {
-                        response = threatDatabase[key];
-                        break;
-                    }
-                }
-                
-                typeWriterEffect(response, outputArea);
-            }, 800); // 800ms "fake" loading time
-        }
-
-        function generateScenario() {
-            const outputArea = document.getElementById('socOutput');
-            outputArea.classList.add('loading');
-            outputArea.textContent = '';
-
-            setTimeout(() => {
-                outputArea.classList.remove('loading');
-                const randomScenario = scenarios[Math.floor(Math.random() * scenarios.length)];
-                typeWriterEffect(randomScenario, outputArea);
-            }, 800);
-        }
-
-        function typeWriterEffect(text, element) {
-            element.textContent = "> ";
-            let i = 0;
-            const speed = 15; // Faster typing for simulation
-            
-            function type() {
-                if (i < text.length) {
-                    element.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
-                } else {
-                    element.textContent += "\n\n> _";
-                }
-            }
-            type();
-        }
-
-    </script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Amrit Raj Garg’s interactive portfolio for cybersecurity, cloud security, and backend development."><title>Amrit Raj Garg / Signal Archive: Motion Edition</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23e9ff66'/%3E%3Cpath d='m5 18 7 0 4-9 4 14 3-5h4' stroke='%23101013' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#100e15;--ink:#f6f3eb;--muted:#bbb2c7;--line:#43384e;--acid:#e9ff66;--purple:#906aff;--mono:ui-monospace,Consolas,monospace;--wide:"Arial Black",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}::selection{background:var(--acid);color:#121118}html{scroll-behavior:smooth}h1,h2,h3,p{margin:0}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid var(--acid);outline-offset:5px}.wrap{width:min(1350px,calc(100% - 104px));margin-inline:auto}.micro{font:11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}.skip{position:fixed;left:8px;top:8px;transform:translateY(-200%);background:var(--acid);color:#17141d;padding:8px;z-index:10}.skip:focus{transform:none}.navshell{border-bottom:1px solid var(--line)}nav{min-height:76px;display:flex;gap:18px;justify-content:space-between;align-items:center}.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;line-height:1.2}.mark i{width:34px;height:34px;display:grid;place-items:center;background:var(--acid);color:#14111b;font:900 17px var(--mono);clip-path:polygon(0 0,80% 0,100% 20%,100% 100%,0 100%)}.navlinks{display:flex;align-items:center;gap:clamp(12px,3vw,44px)}.navlinks a{text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--acid)}.ghost,.mode{color:var(--ink);background:#1b1625;border:1px solid #645574;padding:8px 11px}.ghost:hover,.mode:hover{background:#302542}.cmd kbd{color:var(--acid);margin-left:6px}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding-block:70px 78px;gap:24px}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 45%,#46248227,transparent 61%);pointer-events:none}.stamp{display:inline-flex;align-items:center;gap:9px;color:var(--acid)}.stamp::before{content:"";height:8px;width:8px;background:var(--acid);transform:rotate(45deg);box-shadow:0 0 17px #e9ff6666}.hero h1{font:900 clamp(61px,8.6vw,144px)/.82 var(--wide);text-transform:uppercase;letter-spacing:-.096em;margin:27px 0 27px;position:relative;z-index:2}.hero h1 span{display:block}.hero h1 span:nth-child(2){color:var(--acid);text-shadow:4px 5px 0 #6a54d5}.hero .lead{max-width:43ch;color:var(--muted);font-size:clamp(16px,1.5vw,20px)}.lead strong{color:var(--ink)}.actions{display:flex;gap:13px;flex-wrap:wrap;align-items:center;margin-top:29px}.cta{border:0;display:inline-flex;padding:11px 16px;align-items:center;gap:15px;background:var(--acid);color:#19131e;font-weight:850;text-decoration:none;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%)}.cta:hover{background:white}.cta:focus-visible{clip-path:none;outline-color:white}
+.scope{margin:0;min-width:0;position:relative;border:1px solid #645574;background:#1a1228;box-shadow:13px 13px 0 #241831,0 0 70px #6f3ff22a}.scopebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;color:#dbd1e8;border-bottom:1px solid var(--line)}.scopescene{position:relative;background-color:#180f24;background-image:linear-gradient(#b697ff20 1px,transparent 1px),linear-gradient(90deg,#b697ff20 1px,transparent 1px),radial-gradient(ellipse at 50% 48%,#6b3abb90,transparent 66%);background-size:27px 27px,27px 27px,100% 100%;isolation:isolate}.scopescene::after{content:"";inset:0;position:absolute;background:repeating-linear-gradient(0deg,transparent 0 4px,#0002 4px 5px);pointer-events:none}.scope canvas{width:100%;height:clamp(260px,31vw,445px);display:block;cursor:grab;touch-action:pan-y}.scope canvas:active{cursor:grabbing}.corner{position:absolute;font:10px/1 var(--mono);color:#e1d2ff;pointer-events:none}.tl{top:12px;left:11px}.br{bottom:10px;right:11px}.scopetext{padding:12px 12px 14px;min-height:95px}.scopetext strong{color:var(--acid)}.scopetext p{color:var(--muted);font-size:13px;margin-top:3px}.modes{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.mode[aria-pressed="true"]{background:var(--acid);color:#1a1228;border-color:var(--acid);font-weight:bold}.scopebar button{padding:4px 7px}
+.band{background:var(--acid);color:#191321;overflow:hidden;border-block:1px solid #e9ff66}.band .wrap{min-height:47px;display:flex;align-items:center;gap:20px;justify-content:space-between;font-weight:900}.band b{font-size:17px}.section{padding:83px 0}.sectionline{display:flex;align-items:center;gap:15px;color:var(--acid)}.sectionline::after{content:"";height:1px;background:var(--line);flex:1}.section h2,.contact h2{font:900 clamp(48px,8vw,114px)/.84 var(--wide);letter-spacing:-.087em;text-transform:uppercase;margin:20px 0 22px}.section h2 em{font-style:normal;color:var(--acid)}.sectiondesc{color:var(--muted);max-width:59ch;margin-bottom:24px}.archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.ticket{min-width:0;position:relative;margin:0;background:#211731;border:1px solid #66527c;display:flex;flex-direction:column}.ticket-top,.ticket-bottom{display:flex;justify-content:space-between;gap:5px;padding:11px 13px}.ticket-top{color:#dad0ef}.ticket-bottom{border-top:1px solid #66527c;color:#dad0ef;flex-wrap:wrap;margin-top:auto}.ticket .art{height:150px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle,#602fa1,#261638 70%),#281a3b}.ticket:nth-child(2) .art{background:radial-gradient(circle,#30454a,#192c34 75%)}.ticket:nth-child(3) .art{background:radial-gradient(circle,#5c3c3f,#281824 75%)}.art svg{width:100%;height:100%;transition:transform .3s}.ticket:hover svg,.ticket:focus-within svg{transform:scale(1.09)}.ticket-content{padding:14px 13px 18px}.ticket h3{font-size:clamp(20px,2.15vw,31px);line-height:1.1;letter-spacing:-.04em;margin-bottom:8px}.ticket p{color:var(--muted);font-size:14px}.ticket button{text-align:left;background:none;border:0;color:var(--acid);padding:0;font:inherit;text-decoration:underline;text-underline-offset:3px}.ticket button::after{content:" ↗"}
+.lab{background:#211538;border-block:1px solid #59417b}.lab-grid{display:grid;grid-template-columns:.77fr 1.23fr;gap:30px;align-items:start}.labpanel{border:1px solid #78638f;background:#121016;box-shadow:9px 9px 0 #131015}.labtop{display:flex;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid #66527c;color:#ded3f2}.labinner{padding:17px}.labinner .modes{margin:0 0 10px}.log{display:grid;gap:11px;padding:10px 0;min-height:185px;font:13px/1.6 var(--mono);color:#e6deed}.log p{border-left:2px solid var(--purple);padding-left:10px}.log p:last-child{border-color:var(--acid)}.labfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.labfoot .cta{font-size:14px}
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.tags{display:flex;gap:7px;flex-wrap:wrap;padding:0;list-style:none}.tags li{padding:5px 8px;border:1px solid #6d5a80;font:12px/1.2 var(--mono);background:#241a31}.records{border-top:1px solid var(--line)}.record{padding:13px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}.record p{color:var(--muted);font-size:14px}.record span{color:var(--acid)}.contact{background:#a98aff;color:#1b102c;padding:56px 0}.contact .wrap{display:flex;gap:18px;justify-content:space-between;align-items:end;flex-wrap:wrap}.contact h2{margin-bottom:0}.contact .ghost{display:inline-flex;text-decoration:none;background:#241637;color:white;border-color:#241637}.contact .ghost:hover{background:#372056}.contact .ghost:focus-visible{outline-color:#241637}.contactlinks{display:flex;gap:10px;flex-wrap:wrap}footer{padding:20px 0;color:var(--muted)}
+dialog{color:var(--ink);background:#211731;border:1px solid #a587c2;width:min(620px,calc(100% - 34px));padding:24px;max-height:85vh;overflow:auto;box-shadow:10px 10px 0 #ad7afd44}dialog::backdrop{background:#0b0813dd;backdrop-filter:blur(5px)}dialog h2{font-size:clamp(25px,4vw,42px);line-height:1.06;margin:14px 0}dialog p{color:var(--muted);margin-bottom:15px}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dialoghead .micro{color:var(--acid)}.dialoglinks{display:flex;gap:8px;flex-wrap:wrap}.command label{display:block;margin:12px 0 7px}.command input{width:100%;background:#100e15;color:white;border:1px solid #9273ad;padding:10px}.command-list{display:grid;gap:5px;margin-top:12px}.command-list button{text-align:left}.empty{margin:10px 0}.is-hidden,[hidden]{display:none!important}
+@media(max-width:1140px){.wrap{width:calc(100% - 68px)}.hero h1{font-size:clamp(61px,9vw,118px)}}
+@media(max-width:800px){.wrap{width:calc(100% - 38px)}.hero{grid-template-columns:1fr;padding:50px 0;gap:33px}.hero h1{font-size:clamp(67px,13vw,119px)}.scope{width:min(100%,600px);box-shadow:7px 7px 0 #241831}.scope canvas{height:clamp(270px,56vw,420px)}.section{padding:58px 0}.archive{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid,.bio{grid-template-columns:1fr}.band .wrap{gap:12px}}
+@media(max-width:500px){nav{flex-wrap:wrap;gap:10px;padding:11px 0}.navlinks{order:3;flex-basis:100%;justify-content:space-between}.navlinks a{font-size:11px}.hero h1{font-size:clamp(57px,13.2vw,76px);margin:21px 0}.archive{grid-template-columns:1fr}.band .wrap span:last-of-type,.band .wrap b:last-of-type{display:none}.band .wrap{font-size:9px}.ticket .art{height:135px}.section h2,.contact h2{font-size:clamp(44px,12vw,72px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+:root{--bg:#0d0e13;--ink:#f7f4ee;--acid:#eaff70;--muted:#c2bccc;--line:#49445b}
+body{background:radial-gradient(ellipse at 78% 6%,#212043 0%,transparent 32rem),var(--bg)}
+.navshell{background:#0c0d16a0}.hero{padding-block:clamp(42px,6vw,100px)}.hero::before{background:linear-gradient(115deg,#929bff0c 1px,transparent 1px);background-size:19px 100%}
+.hero h1 span:nth-child(2){color:#eaff70;text-shadow:4px 5px 0 #6251eb}
+.scope{background:#111321;box-shadow:12px 12px 0 #222341,0 0 70px #5b5aff42}.scopescene{background-color:#151730;background-image:linear-gradient(#b697ff24 1px,transparent 1px),linear-gradient(90deg,#b697ff24 1px,transparent 1px),radial-gradient(ellipse at 50% 48%,#3f43c9b0,transparent 72%)}
+.scope .scopescene{overflow:hidden}.scope .motion-scan,.scope .motion-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;cursor:auto}.motion-scan{clip-path:circle(0px at 50% 50%);background:repeating-linear-gradient(0deg,#faf5ff 0 9px,#ebe8f2 9px 10px);color:#252149;display:grid;place-content:center;text-align:center;line-height:.88;letter-spacing:-.06em;font-family:var(--wide);font-weight:900;font-size:clamp(38px,5vw,83px);mix-blend-mode:screen;opacity:.92}.motion-scan small{display:block;margin-top:16px;font:700 10px var(--mono);letter-spacing:.18em}.motion-scan[hidden],.motion-ink[hidden]{display:none}
+#projects{overflow:hidden}.reel-ui{margin-top:25px}.reel-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.reel-steps{display:flex;gap:5px;flex-wrap:wrap}.reel-controls .mode{padding:8px 10px}.reel-controls output{margin-left:auto;color:var(--muted)}.reel-stage.is-reel{perspective:1150px;min-height:362px;display:grid;grid-template-areas:"stack";grid-template-columns:minmax(0,1fr);align-items:stretch;touch-action:pan-y;padding:10px 26px 15px;isolation:isolate}
+.is-reel .ticket{grid-area:stack;width:min(100%,525px);justify-self:center;--shift:clamp(110px,22vw,285px);transform:translate3d(0,0,0) rotateY(0);transition:transform .62s cubic-bezier(.18,.78,.2,1),opacity .45s ease;box-shadow:0 15px 40px #0007}
+.is-reel .ticket[data-side="before"]{transform:translate3d(calc(-1 * var(--shift)),12px,-210px) rotateY(39deg);opacity:.48;z-index:0}
+.is-reel .ticket[data-side="after"]{transform:translate3d(var(--shift),12px,-210px) rotateY(-39deg);opacity:.48;z-index:0}
+.is-reel .ticket[data-side="front"]{opacity:1;z-index:1}
+.is-reel .ticket .art{height:190px}.is-reel .ticket .art::after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ad97ff66,transparent 60%);pointer-events:none}.is-reel .ticket[data-side="front"] .art::after{animation:foil .68s ease both}@keyframes foil{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}}
+.tunnel{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;background:#121126;padding:0;box-shadow:none}.tunnel canvas{display:block;width:100%;height:100%}.tunnel .tunnel-copy{pointer-events:none;display:grid;place-items:center;position:absolute;inset:0;color:#eaff70;text-align:center;line-height:.92;text-transform:uppercase;font:900 clamp(36px,8vw,120px)/.85 var(--wide);letter-spacing:-.07em;text-shadow:0 3px 16px #000}.tunnel .ghost{position:absolute;top:18px;right:18px}.tunnel::backdrop{background:#111121}
+@media(max-width:800px){.reel-stage.is-reel{padding-inline:10px}.is-reel .ticket{width:min(79%,525px);--shift:clamp(85px,21vw,260px)}}
+@media(max-width:500px){.is-reel .ticket{width:100%;--shift:95px}.is-reel .ticket .art{height:146px}.reel-stage.is-reel{min-height:320px;padding-inline:0}.is-reel .ticket:not([data-side="front"]){opacity:0}.reel-controls output{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.is-reel .ticket[data-side="front"] .art::after{animation:none}.motion-scan,.motion-ink{display:none!important}}
+</style></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="navshell"><nav class="wrap" aria-label="Main navigation"><a class="mark" href="#top"><i aria-hidden="true">∿</i><span>ARG<span class="micro"> / PORTFOLIO</span></span></a>
+<div class="navlinks micro"><a href="#projects">01 Work</a><a href="#ai-hub">02 Replay</a><a href="#about">03 Profile</a><a href="#contact">04 Contact</a></div><button class="ghost cmd micro" type="button">Terminal <kbd>/</kbd></button></nav></header>
+<main id="main"><section class="hero wrap" aria-labelledby="hero-title"><div><p class="micro stamp">Amrit Raj Garg / Cybersecurity &amp; Backend</p><h1 id="hero-title"><span>Trust</span><span>nothing.</span><span>Verify.</span></h1><p class="lead"><strong>I’m Amrit.</strong> I study cybersecurity and forensics at UPES and build with Java, Spring Boot and AWS. I’m interested in what happens when a real system has to decide who gets access.</p>
+<div class="actions"><a class="cta" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><button id="launch" type="button" class="ghost micro" hidden>Launch flythrough ↗</button><a href="#ai-hub">Try the security replay</a></div></div>
+<figure class="scope" aria-labelledby="scope-title"><div class="scopebar"><span class="micro">ARG / Signal observatory</span><button class="ghost micro" type="button" id="pause" aria-pressed="false">Pause motion</button></div>
+<div class="scopescene"><span class="corner tl" aria-hidden="true">+ FIG / 001</span><canvas tabindex="0" id="orbit" aria-label="Interactive wireframe view. Drag horizontally or use the arrow keys to rotate." aria-describedby="scope-title"><span>Interactive wireframe illustration</span></canvas><div class="motion-scan" id="motion-scan" aria-hidden="true" hidden>ACCESS<br>BOUNDARY<small>ARG / OPTICAL LAYER</small></div><canvas id="motion-ink" class="motion-ink" aria-hidden="true" hidden></canvas><span class="corner br" id="scope-hint">DRAG ↔ ROTATE</span></div>
+<figcaption class="scopetext"><strong id="scope-title">Identity / The access boundary</strong><p id="scope-copy" aria-live="polite">Verify identity and role before allowing access.</p><div class="modes" aria-label="Observatory modes"><button class="mode micro" data-scope="0" aria-pressed="true">01 Identity</button><button class="mode micro" data-scope="1" aria-pressed="false">02 Cloud</button><button class="mode micro" data-scope="2" aria-pressed="false">03 Signals</button></div></figcaption></figure></section>
+<div class="band"><div class="wrap micro"><span>Dehradun, India</span><b aria-hidden="true">✳</b><span>Identity &amp; access</span><b aria-hidden="true">✳</b><span>Cloud security</span><b aria-hidden="true">✳</b><span>Java backend</span></div></div>
+<section id="projects" class="section wrap"><p class="micro sectionline">01 / Project archive</p><h2>Selected <em>work.</em></h2><p class="sectiondesc">Open a project to see what it does, how it was built, and where to try it.</p>
+<div class="reel-ui" hidden><div class="reel-controls" aria-label="Project gallery controls"><button class="ghost micro" id="reel-prev" aria-label="Previous project">←</button><div class="reel-steps" aria-label="Jump to project"><button class="mode micro" data-frame="0" aria-pressed="true">01 Identity</button><button class="mode micro" data-frame="1" aria-pressed="false">02 Cloud</button><button class="mode micro" data-frame="2" aria-pressed="false">03 Java</button></div><button class="ghost micro" id="reel-next" aria-label="Next project">→</button><output class="micro" id="reel-status" aria-live="polite"></output></div></div><div class="archive reel-stage" id="reel">
+<article class="ticket"><div class="micro ticket-top"><span>01 / Identity</span><span>Team prototype</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 280 140"><g fill="none" stroke="#b79bff" opacity=".62"><path d="M140 15l83 31-14 67-69 18-69-18-14-67z"/><path d="M140 27l69 26-12 51-57 16-57-16-12-51z"/><path d="M140 0v140M0 70h280" stroke-dasharray="3 6"/><circle cx="140" cy="70" r="46"/></g><path d="M140 37l22 12v17c0 18-9 28-22 36-13-8-22-18-22-36V49z" fill="#221637" stroke="#e9ff66" stroke-width="2"/><path d="m129 68 8 8 14-18" fill="none" stroke="#e9ff66" stroke-width="3"/></svg></div><div class="ticket-content"><h3>Zero Trust Enterprise Access</h3><p>Spring Boot, JWT, multi-factor authentication and role-based access.</p></div><div class="micro ticket-bottom"><span>Access control</span><button data-case="zero" aria-label="Open project: Zero Trust Enterprise Access">Open project</button></div></article>
+<article class="ticket"><div class="micro ticket-top"><span>02 / Cloud</span><span>AWS coursework</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 280 140"><g fill="none" stroke="#8decd7" opacity=".68"><path d="m140 24 86 40-86 40-86-40zM54 78l86 40 86-40M54 91l86 40 86-40"/><path d="M35 69h210M140 10v122" stroke-dasharray="3 6"/></g><path d="M126 68h-12a9 9 0 0 1-1-18 14 14 0 0 1 26-7 11 11 0 0 1 16 9 8 8 0 0 1 0 16h-14" fill="none" stroke="#e9ff66" stroke-width="2"/><path d="M134 82V59m-6 6 6-6 6 6" stroke="#e9ff66" fill="none" stroke-width="2"/></svg></div><div class="ticket-content"><h3>Campus Feedback Portal</h3><p>An Amplify-hosted feedback form and a separate S3 security exercise.</p></div><div class="micro ticket-bottom"><span>Cloud security</span><button data-case="cloud" aria-label="Open project: Campus Feedback Portal">Open project</button></div></article>
+<article class="ticket"><div class="micro ticket-top"><span>03 / Java</span><span>Course capstone</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 280 140"><g fill="none" stroke="#f3a7a8" opacity=".66"><path d="M55 30h170v80H55zM65 40h150v60H65zM140 12v116M28 70h224" stroke-dasharray="4 5"/><path d="M83 50h34v14H83zm0 27h34v14H83zm80-27h34v14h-34zm0 27h34v14h-34z"/><path d="m117 57 46 27m-46 0 46-27"/></g><circle cx="140" cy="70" r="20" fill="#301e2a" stroke="#e9ff66" stroke-width="2"/><path d="M130 70h20m-10-10v20" stroke="#e9ff66" stroke-width="2"/></svg></div><div class="ticket-content"><h3>Online Marketplace</h3><p>A Java Swing marketplace. The linked capstone uses local file storage.</p></div><div class="micro ticket-bottom"><span>Desktop app</span><button data-case="java" aria-label="Open project: Online Marketplace">Open project</button></div></article>
+</div></section>
+<section id="ai-hub" class="section lab"><div class="wrap lab-grid"><div><p class="micro sectionline">02 / Defensive simulation</p><h2>Decision <em>replay.</em></h2><p class="sectiondesc">Step through how a simple security control makes a decision. Every event is fictional and runs entirely in your browser.</p></div>
+<div class="labpanel"><div class="labtop micro"><span>Operations console</span><span>Local simulation</span></div><div class="labinner"><div class="modes" aria-label="Replay scenario"><button class="mode micro" data-lab="0" aria-pressed="true">Role check</button><button class="mode micro" data-lab="1" aria-pressed="false">Storage access</button><button class="mode micro" data-lab="2" aria-pressed="false">Audit review</button></div><div id="lab-log" class="log" aria-live="polite" aria-atomic="true"><p>01 / A guest account requests an internal report.</p></div><div class="labfoot"><button id="next" class="cta" type="button">Next event →</button><button id="reset" class="ghost micro" type="button">Reset</button><span class="micro" id="lab-count">01 / 03</span></div></div></div></div></section>
+<section id="about" class="section wrap"><p class="micro sectionline">03 / Profile</p><h2>Off the <em>console.</em></h2><div class="bio"><div><p class="sectiondesc">I’m pursuing a B.Tech in Computer Science &amp; Engineering at UPES, specializing in Cyber Security and Forensics. My work spans access control, cloud configuration and technical communication.</p><ul class="tags" id="skills" aria-label="Technical focus"><li>Java</li><li>Spring Boot</li><li>Python</li><li>SQL</li><li>Git</li><li>Wireshark</li><li>AWS</li><li>RBAC</li></ul></div><div class="records" id="education"><div class="record"><span class="micro">Internship</span><strong>Cybersecurity Content &amp; Research Intern · InfoSec Dot</strong><p>Researched cybersecurity topics and contributed to case studies and newsletters.</p></div><div class="record"><span class="micro">UPES Career Services</span><strong>Lead Enabler &amp; Senior Mentor</strong><p>Tracked internship applications and supported first- and second-year students. Recognized with the Lead Changemaker Award at Prasasthi ’26.</p></div><div class="record"><span class="micro">Student leadership</span><strong>Executive Board Member &amp; former CSR Head · UPES ACM</strong></div></div></div></section></main>
+<section class="contact" id="contact"><div class="wrap"><div><p class="micro">04 / Contact</p><h2>Get in touch.</h2></div><div class="contactlinks"><a class="ghost" href="https://www.linkedin.com/in/amritrajgarg/">LinkedIn ↗</a><a class="ghost" href="https://github.com/AmritRajGarg">GitHub ↗</a></div></div></section>
+<footer class="wrap micro">Amrit Raj Garg / Signal Archive</footer>
+<dialog id="case-dialog" aria-labelledby="case-title"><div class="dialoghead"><span id="case-label" class="micro">Project dossier</span><form method="dialog"><button class="ghost micro" autofocus>Close ×</button></form></div><h2 id="case-title"></h2><p id="case-copy"></p><div id="case-links" class="dialoglinks"></div></dialog>
+<dialog id="command" class="command" aria-labelledby="command-title"><div class="dialoghead"><span class="micro">ARG / Terminal</span><form method="dialog"><button class="ghost micro">Close ×</button></form></div><h2 id="command-title">Jump to a section</h2><label for="command-input" class="micro">Filter commands</label><input id="command-input" autofocus placeholder="Try “projects” or “contact”" autocomplete="off"><div class="command-list"><button class="ghost" data-go="projects">projects / Open the project archive</button><button class="ghost" data-go="ai-hub">replay / Run a defensive simulation</button><button class="ghost" data-go="about">profile / Experience and leadership</button><button class="ghost" data-go="contact">contact / Find my links</button></div><p class="empty" hidden>No matching commands.</p></dialog>
+<dialog class="tunnel" id="tunnel" aria-label="Archive flythrough"><canvas id="tunnel-canvas" aria-hidden="true"></canvas><div class="tunnel-copy" aria-hidden="true">Enter the<br>archive</div><button type="button" class="ghost" id="tunnel-skip">Skip flythrough</button></dialog>
+<script>
+(() => {
+'use strict';
+const one = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
+const cases = {
+  zero: {name:'Zero Trust Secure Enterprise Access System',type:'01 / Identity',copy:'Our team built a Spring Boot prototype that verifies requests with JWT and multi-factor authentication, checks access by role, and logs events for monitoring. This is the version documented in our HackAmerica submission.',links:[['Project write-up & screenshots','https://devpost.com/software/zero-trust-secure-enterprise-access-system']]},
+  cloud: {name:'Campus Feedback Portal',type:'02 / Cloud security',copy:'The static feedback form validates input and renders submitted values as text. It does not save submissions. In a separate Amazon S3 exercise, I configured public-access blocking, default encryption and versioning, then checked that an unauthenticated request was denied.',links:[['Source repository','https://github.com/AmritRajGarg/Campus_Feedback_Website'],['Live AWS demo','https://main.d3ocvak96esh6p.amplifyapp.com/']]},
+  java: {name:'Online Marketplace',type:'03 / Java capstone',copy:'A Java Swing capstone that models an online marketplace in a desktop interface. The public repository documents Java I/O for persistence.',links:[['Source repository','https://github.com/AmritRajGarg/OOPS_Capstone_Project']]}
+};
+const dossier = one('#case-dialog');
+all('[data-case]').forEach((button) => button.addEventListener('click', () => {
+  const item=cases[button.dataset.case];
+  one('#case-label').textContent=item.type;
+  one('#case-title').textContent=item.name;
+  one('#case-copy').textContent=item.copy;
+  one('#case-links').replaceChildren(...item.links.map(([label,url])=>{
+    const a=document.createElement('a');a.href=url;a.className='cta';a.textContent=label+' ↗';return a;
+  }));
+  if (!dossier.open) dossier.showModal();
+}));
+const cmd=one('#command'), query=one('#command-input'), buttons=all('[data-go]');
+function filter(){
+  const q=query.value.trim().toLowerCase();
+  buttons.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));
+  one('.empty').hidden=buttons.some(b=>!b.hidden);
+}
+function openCommand(){
+  if(cmd.open||dossier.open)return;
+  query.value='';filter();cmd.showModal();query.focus();
+}
+one('.cmd').addEventListener('click',openCommand);
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.key==='/' && !e.target.closest('input,textarea,select,[contenteditable]') && !cmd.open && !dossier.open){
+    e.preventDefault();openCommand();
+  }
+});
+query.addEventListener('input',filter);
+query.addEventListener('keydown',e=>{
+  const matches=buttons.filter(b=>!b.hidden);
+  if(e.key==='Enter'||e.key==='ArrowDown'){
+    e.preventDefault();if(matches[0]) e.key==='Enter'?matches[0].click():matches[0].focus();
+  }
+});
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  const target=document.getElementById(b.dataset.go);
+  cmd.close();location.hash=target.id;
+  target.tabIndex=-1;target.focus({preventScroll:true});
+}));
+const stories=[
+  ['A guest account requests an internal report.','The access policy requires the analyst role. The guest role does not match.','Access denied. The system records the decision for review.'],
+  ['An anonymous visitor requests a private object.','The storage access policy does not permit anonymous reads.','No object is returned. The control prevented public access.'],
+  ['An analyst reviews a set of recorded access events.','Several denials are grouped together for review. Repetition alone does not establish why they happened.','The analyst flags the pattern for follow-up and checks account and application context.']
+];
+let scenario=0, step=0;
+function renderLog(){
+  const events=stories[scenario];
+  one('#lab-log').replaceChildren(...events.slice(0,step+1).map((line,i)=>{
+    const p=document.createElement('p');p.textContent='0'+(i+1)+' / '+line;return p;
+  }));
+  one('#lab-count').textContent='0'+(step+1)+' / 0'+events.length;
+  one('#next').textContent=step===events.length-1?'Replay complete':'Next event →';
+  one('#next').disabled=step===events.length-1;
+}
+all('[data-lab]').forEach(b=>b.addEventListener('click',()=>{
+  scenario=Number(b.dataset.lab);step=0;
+  all('[data-lab]').forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
+  renderLog();
+}));
+one('#next').addEventListener('click',()=>{if(step<stories[scenario].length-1){step++;renderLog();}});
+one('#reset').addEventListener('click',()=>{step=0;renderLog();one('#next').focus();});
+const canvas=one('#orbit'), ctx=canvas.getContext('2d');
+const views=[
+  ['Identity / The access boundary','Verify identity and role before allowing access.','#e9ff66','#ab87ff'],
+  ['Cloud / Layers of protection','Control public access, configure encryption and keep object versions.','#77fbd5','#a9acff'],
+  ['Signals / From event to review','Log decisions and give analysts context to investigate.','#ff9bcd','#edacff']
+];
+let scene=0;
+all('[data-scope]').forEach(b=>b.addEventListener('click',()=>{
+  scene=Number(b.dataset.scope);
+  one('#scope-title').textContent=views[scene][0];one('#scope-copy').textContent=views[scene][1];
+  all('[data-scope]').forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
+  paint();
+}));
+const preference=matchMedia('(prefers-reduced-motion: reduce)'), pause=one('#pause');
+let paused=preference.matches, phase=.45, last=0, ticket=0, onScreen=true, cssW=1, cssH=1, scale=1, drag=null;
+function syncPause(){pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Play motion':'Pause motion';}
+function frame(t){
+  ticket=0;
+  if(last) phase+=Math.min(36,t-last)*.00043;
+  last=t;paint();schedule();
+}
+function schedule(){
+  if(!ctx||paused||!onScreen||document.hidden||ticket||drag)return;
+  ticket=requestAnimationFrame(frame);
+}
+function stop(){if(ticket)cancelAnimationFrame(ticket);ticket=0;last=0;}
+pause.addEventListener('click',()=>{paused=!paused;syncPause();paused?stop():schedule();});
+preference.addEventListener('change',e=>{paused=e.matches;syncPause();paused?stop():schedule();});
+syncPause();
+function resize(){
+  if(!ctx)return;
+  const bounds=canvas.getBoundingClientRect();cssW=Math.max(1,bounds.width);cssH=Math.max(1,bounds.height);
+  scale=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(cssW*scale);canvas.height=Math.round(cssH*scale);paint();
+}
+function paint(){
+  if(!ctx)return;
+  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,cssW,cssH);
+  const w=cssW,h=cssH,R=Math.min(w,h)*.34, cx=w/2,cy=h*.49, [,,key,wire]=views[scene];
+  const co=Math.cos(phase),si=Math.sin(phase);
+  function proj([x,y,z]){
+    const X=x*co+z*si, Z=-x*si+z*co, Y=y*.94-Z*.342, depth=y*.342+Z*.94;
+    const f=3.7/(3.7-depth);
+    return [cx+X*R*f,cy+Y*R*f,depth];
+  }
+  function stroke(pts,col,alpha,width=1){ctx.beginPath();pts.map(proj).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();ctx.globalAlpha=1;}
+  function loop(f,n=72){return Array.from({length:n+1},(_,i)=>f(i*2*Math.PI/n));}
+  function dot(p,col,s){const [x,y]=proj(p);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,s,0,Math.PI*2);ctx.fill();}
+  ctx.beginPath();ctx.ellipse(cx,cy,R*1.16,R*1.16,0,0,Math.PI*2);ctx.strokeStyle='#e7ccff55';ctx.setLineDash([2,7]);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(cx,14);ctx.lineTo(cx,h-16);ctx.moveTo(15,cy);ctx.lineTo(w-15,cy);ctx.strokeStyle='#e7ccff39';ctx.stroke();
+  if(scene===0){
+    for(let j=0;j<12;j++){const k=j*Math.PI/6;stroke(loop(a=>[Math.cos(a)*Math.cos(k),Math.sin(a),Math.cos(a)*Math.sin(k)]),wire,.64);}
+    for(let j=-4;j<=4;j++){const y=j/5,r=Math.sqrt(1-y*y);stroke(loop(a=>[r*Math.cos(a),y,r*Math.sin(a)]),wire,.65);}
+    stroke(loop(a=>[1.29*Math.cos(a),.22*Math.sin(a),1.29*Math.sin(a)]),key,.85,1.4);
+    for(let i=0;i<3;i++){const a=phase*1.3+i*2.094;dot([1.29*Math.cos(a),.22*Math.sin(a),1.29*Math.sin(a)],key,4);}
+  } else if(scene===1){
+    for(let j=0;j<5;j++){
+      const y=(j-2)*.36, rad=1.04-j*.075;
+      const square=loop(a=>[rad*Math.cos(a+Math.PI/4),y,rad*Math.sin(a+Math.PI/4)],4);
+      stroke(square,j===2?key:wire,.9,j===2?2:1);
+      square.slice(0,4).forEach(p=>dot(p,j===2?key:wire,j===2?3.7:2));
+    }
+    for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;stroke([[1.04*Math.cos(a),-.72,1.04*Math.sin(a)],[.74*Math.cos(a),.72,.74*Math.sin(a)]],wire,.6);}
+    stroke(loop(a=>[1.25*Math.cos(a),.08,1.25*Math.sin(a)]),key,.58);
+  } else {
+    for(let j=0;j<8;j++){
+      const y=(j-3.5)*.19;
+      stroke(loop(a=>{const r=.79+.15*Math.cos(5*a+j*.55+phase);return [r*Math.cos(a),y+.09*Math.sin(3*a+j*.4),r*Math.sin(a)];}),j===3||j===4?key:wire,.8,j===4?2:1);
+    }
+    stroke(loop(a=>[1.23*Math.cos(a),.12*Math.sin(a),1.23*Math.sin(a)]),wire,.6);
+    for(let i=0;i<4;i++){const a=phase*1.5+i*Math.PI/2;dot([1.23*Math.cos(a),.12*Math.sin(a),1.23*Math.sin(a)],key,3.4);}
+  }
+  ctx.font='10px monospace';ctx.fillStyle='#eee2fd';ctx.fillText(['ID / 01','S3 / 02','LOG / 03'][scene],12,h-17);
+}
+canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);stop();
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  phase+=(e.clientX-drag.x)*.013;drag.x=e.clientX;paint();
+});
+function endDrag(e){if(drag&&drag.id===e.pointerId){drag=null;schedule();}}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,endDrag));
+canvas.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();phase+=e.key==='ArrowLeft'?-.16:.16;paint();
+});
+if(ctx){
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
+  else addEventListener('resize',resize);
+  if('IntersectionObserver' in window)new IntersectionObserver(([item])=>{onScreen=item.isIntersecting;onScreen?schedule():stop();}).observe(canvas);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule());
+  resize();schedule();
+}else{pause.disabled=true;}
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), all=(s,p=document)=>[...p.querySelectorAll(s)];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const reel=$('reel'), cards=all('.ticket',reel), controls=all('[data-frame]'), size=cards.length;
+let current=0, start=null;
+function activate(index){
+  current=(index+size)%size;
+  const prev=(current+size-1)%size;
+  cards.forEach((card,i)=>{
+    card.dataset.side=i===current?'front':i===prev?'before':'after';
+    card.inert=i!==current;
+    if(i===current)card.removeAttribute('aria-hidden');else card.setAttribute('aria-hidden','true');
+  });
+  controls.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
+  $('reel-status').textContent='0'+(current+1)+' / 0'+size+' · '+cards[current].querySelector('h3').textContent;
+}
+if(size===3){
+  document.querySelector('.reel-ui').hidden=false;reel.classList.add('is-reel');
+  reel.tabIndex=0;reel.setAttribute('aria-label','Project gallery. Use left and right arrow keys or swipe to rotate.');
+  $('reel-prev').addEventListener('click',()=>activate(current-1));$('reel-next').addEventListener('click',()=>activate(current+1));
+  controls.forEach((b,i)=>b.addEventListener('click',()=>activate(i)));
+  reel.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();reel.focus({preventScroll:true});activate(current+(e.key==='ArrowRight'?1:-1));}
+  });
+  reel.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||e.target.closest('button,a'))return;
+    start=[e.clientX,e.clientY,e.pointerId];reel.setPointerCapture(e.pointerId);
+  });
+  reel.addEventListener('pointerup',e=>{
+    if(!start||start[2]!==e.pointerId)return;
+    const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+    if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25)activate(current+(dx<0?1:-1));
+  });
+  reel.addEventListener('pointercancel',()=>{start=null;});
+  activate(0);
+}
+const orbit=$('orbit'), scanner=$('motion-scan'), field=$('motion-ink'), ctx=field.getContext('2d'), hint=$('scope-hint');
+let f=0, last=0, target=null, point=null, pressure=0, sparks=[], down=null;
+function queue(){if(!f&&!motion.matches)f=requestAnimationFrame(draw);}
+function draw(time){
+  f=0;
+  const dt=last?Math.min(34,time-last):16;last=time;
+  const bounds=orbit.getBoundingClientRect(), {width:w,height:h}=bounds;
+  if(w<1||h<1)return;
+  pressure+=((target?1:0)-pressure)*Math.min(1,dt/80);
+  if(target){
+    if(!point)point=[...target];
+    else{point[0]+=(target[0]-point[0])*Math.min(1,dt/40);point[1]+=(target[1]-point[1])*Math.min(1,dt/40);}
+  }
+  if(point&&pressure>.018){
+    scanner.hidden=false;
+    const radius=Math.min(106,w*.24)*pressure;
+    const stretch=target?Math.min(31,Math.hypot(target[0]-point[0],target[1]-point[1])*.45):0;
+    const angle=target?Math.atan2(target[1]-point[1],target[0]-point[0]):0;
+    const shape=Array.from({length:28},(_,i)=>{
+      const a=i*Math.PI/14,r=radius*(1+.11*Math.sin(a*4+time/150)+.075*Math.cos(a*3-time/110))+stretch*Math.cos(a-angle);
+      return (point[0]+Math.cos(a)*r).toFixed(1)+'px '+(point[1]+Math.sin(a)*r).toFixed(1)+'px';
+    });
+    scanner.style.clipPath='polygon('+shape.join(',')+')';
+  }else{scanner.hidden=true;if(!target)point=null;}
+  if(ctx&&sparks.length){
+    field.hidden=false;const d=Math.min(window.devicePixelRatio||1,1.5), W=Math.round(w*d), H=Math.round(h*d);
+    if(field.width!==W||field.height!==H){field.width=W;field.height=H;}
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+    sparks=sparks.filter(p=>p.life>0);
+    for(const p of sparks){
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.96,dt/16);p.vy+=dt*.00017;p.life-=dt;
+      ctx.globalAlpha=Math.max(0,p.life/760);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);
+    }
+    ctx.globalAlpha=1;
+    sparks=sparks.filter(p=>p.life>0);field.hidden=!sparks.length;
+  }else field.hidden=true;
+  if(target||pressure>.018||sparks.length)queue();else last=0;
+}
+orbit.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'&&!motion.matches){
+    const box=orbit.getBoundingClientRect();target=[e.clientX-box.left,e.clientY-box.top];queue();
+  }
+});
+orbit.addEventListener('pointerleave',()=>{target=null;queue();});
+orbit.addEventListener('lostpointercapture',()=>{
+  if(!orbit.matches(':hover')){target=null;queue();}
+});
+orbit.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)down=[e.clientX,e.clientY,e.pointerId];});
+orbit.addEventListener('pointercancel',()=>{down=null;});
+orbit.addEventListener('pointerup',e=>{
+  if(!down||down[2]!==e.pointerId)return;
+  const move=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;
+  if(move>8||!ctx||motion.matches)return;
+  const box=orbit.getBoundingClientRect(), x=e.clientX-box.left,y=e.clientY-box.top;
+  for(let i=0;i<65;i++){
+    const a=Math.random()*Math.PI*2,v=.05+Math.pow(Math.random(),.6)*.41;
+    sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:380+Math.random()*380,s:1+Math.random()*3,c:['#efff75','#a68fff','#fff'][i%3]});
+  }
+  if(sparks.length>180)sparks=sparks.slice(-180);queue();
+});
+function resetEffects(){
+  hint.textContent=motion.matches?'DRAG ↔ ROTATE':'MOVE TO REVEAL / CLICK TO BURST';
+  if(motion.matches){
+    if(f)cancelAnimationFrame(f);f=0;last=0;target=null;point=null;pressure=0;sparks=[];scanner.hidden=true;field.hidden=true;
+  }
+}
+motion.addEventListener('change',resetEffects);resetEffects();
+const launch=$('launch'), tunnel=$('tunnel'), screen=$('tunnel-canvas'), tctx=screen.getContext('2d');
+let flight=0, begin=null;
+function land(){
+  if(flight)cancelAnimationFrame(flight);flight=0;begin=null;
+  if(tunnel.open)tunnel.close();
+  const project=$('projects');
+  if(location.hash!=='#projects')location.hash='projects';
+  project.scrollIntoView({behavior:'instant',block:'start'});
+  project.tabIndex=-1;project.focus({preventScroll:true});
+}
+function fly(t){
+  flight=0;if(!tunnel.open)return;
+  if(begin===null)begin=t;
+  const progress=Math.min(1,(t-begin)/990), w=screen.width,h=screen.height,cx=w/2,cy=h/2;
+  tctx.fillStyle='#151230';tctx.fillRect(0,0,w,h);
+  const vanishing=Math.min(w,h)*.22,corners=8;
+  for(let j=0;j<21;j++){
+    const d=1-(j/21+progress*1.5)%1, radius=vanishing/(.13+d*3.1), twist=progress*.4+d*.75;
+    tctx.beginPath();
+    for(let i=0;i<=corners;i++){
+      const angle=twist+i*Math.PI*2/corners,x=cx+radius*Math.cos(angle)*1.52,y=cy+radius*Math.sin(angle);
+      if(i===0)tctx.moveTo(x,y);else tctx.lineTo(x,y);
+    }
+    tctx.strokeStyle=j%4===0?'#eaff70':'#8f78fb';tctx.globalAlpha=(1-d*.7)*.7;tctx.lineWidth=j%4===0?2:1;tctx.stroke();
+  }
+  tctx.globalAlpha=1;
+  if(progress<1)flight=requestAnimationFrame(fly);else land();
+}
+if(tctx&&typeof tunnel.showModal==='function'){
+  launch.hidden=false;
+  launch.addEventListener('click',()=>{
+    if(tunnel.open)return;
+    if(motion.matches){land();return;}
+    tunnel.showModal();$('tunnel-skip').focus();
+    const d=Math.min(window.devicePixelRatio||1,1.5);
+    screen.width=Math.round(innerWidth*d);screen.height=Math.round(innerHeight*d);
+    flight=requestAnimationFrame(fly);
+  });
+  $('tunnel-skip').addEventListener('click',land);
+  tunnel.addEventListener('cancel',e=>{e.preventDefault();land();});
+  motion.addEventListener('change',e=>{if(e.matches&&tunnel.open)land();});
+}
+})();
+
+</script>
+</body></html>
