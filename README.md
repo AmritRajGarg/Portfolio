@@ -1,4 +1,4 @@
-# Signal Archive — Amrit Raj Garg
+# Signal Archive - Amrit Raj Garg
 
 [Explore the portfolio](https://amritrajgarg.github.io/Portfolio/) · [Play the Field Lab](https://amritrajgarg.github.io/Portfolio/#lab) · [View my résumé](https://amritrajgarg.github.io/Portfolio/#resume)
 
