@@ -1,374 +1,148 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Amrit Raj Garg’s interactive portfolio for cybersecurity, cloud security, and backend development."><title>Amrit Raj Garg / Signal Archive: Motion Edition</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23e9ff66'/%3E%3Cpath d='m5 18 7 0 4-9 4 14 3-5h4' stroke='%23101013' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:dark;--bg:#100e15;--ink:#f6f3eb;--muted:#bbb2c7;--line:#43384e;--acid:#e9ff66;--purple:#906aff;--mono:ui-monospace,Consolas,monospace;--wide:"Arial Black",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}::selection{background:var(--acid);color:#121118}html{scroll-behavior:smooth}h1,h2,h3,p{margin:0}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid var(--acid);outline-offset:5px}.wrap{width:min(1350px,calc(100% - 104px));margin-inline:auto}.micro{font:11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}.skip{position:fixed;left:8px;top:8px;transform:translateY(-200%);background:var(--acid);color:#17141d;padding:8px;z-index:10}.skip:focus{transform:none}.navshell{border-bottom:1px solid var(--line)}nav{min-height:76px;display:flex;gap:18px;justify-content:space-between;align-items:center}.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;line-height:1.2}.mark i{width:34px;height:34px;display:grid;place-items:center;background:var(--acid);color:#14111b;font:900 17px var(--mono);clip-path:polygon(0 0,80% 0,100% 20%,100% 100%,0 100%)}.navlinks{display:flex;align-items:center;gap:clamp(12px,3vw,44px)}.navlinks a{text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--acid)}.ghost,.mode{color:var(--ink);background:#1b1625;border:1px solid #645574;padding:8px 11px}.ghost:hover,.mode:hover{background:#302542}.cmd kbd{color:var(--acid);margin-left:6px}
-.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding-block:70px 78px;gap:24px}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 45%,#46248227,transparent 61%);pointer-events:none}.stamp{display:inline-flex;align-items:center;gap:9px;color:var(--acid)}.stamp::before{content:"";height:8px;width:8px;background:var(--acid);transform:rotate(45deg);box-shadow:0 0 17px #e9ff6666}.hero h1{font:900 clamp(61px,8.6vw,144px)/.82 var(--wide);text-transform:uppercase;letter-spacing:-.096em;margin:27px 0 27px;position:relative;z-index:2}.hero h1 span{display:block}.hero h1 span:nth-child(2){color:var(--acid);text-shadow:4px 5px 0 #6a54d5}.hero .lead{max-width:43ch;color:var(--muted);font-size:clamp(16px,1.5vw,20px)}.lead strong{color:var(--ink)}.actions{display:flex;gap:13px;flex-wrap:wrap;align-items:center;margin-top:29px}.cta{border:0;display:inline-flex;padding:11px 16px;align-items:center;gap:15px;background:var(--acid);color:#19131e;font-weight:850;text-decoration:none;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%)}.cta:hover{background:white}.cta:focus-visible{clip-path:none;outline-color:white}
-.scope{margin:0;min-width:0;position:relative;border:1px solid #645574;background:#1a1228;box-shadow:13px 13px 0 #241831,0 0 70px #6f3ff22a}.scopebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;color:#dbd1e8;border-bottom:1px solid var(--line)}.scopescene{position:relative;background-color:#180f24;background-image:linear-gradient(#b697ff20 1px,transparent 1px),linear-gradient(90deg,#b697ff20 1px,transparent 1px),radial-gradient(ellipse at 50% 48%,#6b3abb90,transparent 66%);background-size:27px 27px,27px 27px,100% 100%;isolation:isolate}.scopescene::after{content:"";inset:0;position:absolute;background:repeating-linear-gradient(0deg,transparent 0 4px,#0002 4px 5px);pointer-events:none}.scope canvas{width:100%;height:clamp(260px,31vw,445px);display:block;cursor:grab;touch-action:pan-y}.scope canvas:active{cursor:grabbing}.corner{position:absolute;font:10px/1 var(--mono);color:#e1d2ff;pointer-events:none}.tl{top:12px;left:11px}.br{bottom:10px;right:11px}.scopetext{padding:12px 12px 14px;min-height:95px}.scopetext strong{color:var(--acid)}.scopetext p{color:var(--muted);font-size:13px;margin-top:3px}.modes{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.mode[aria-pressed="true"]{background:var(--acid);color:#1a1228;border-color:var(--acid);font-weight:bold}.scopebar button{padding:4px 7px}
-.band{background:var(--acid);color:#191321;overflow:hidden;border-block:1px solid #e9ff66}.band .wrap{min-height:47px;display:flex;align-items:center;gap:20px;justify-content:space-between;font-weight:900}.band b{font-size:17px}.section{padding:83px 0}.sectionline{display:flex;align-items:center;gap:15px;color:var(--acid)}.sectionline::after{content:"";height:1px;background:var(--line);flex:1}.section h2,.contact h2{font:900 clamp(48px,8vw,114px)/.84 var(--wide);letter-spacing:-.087em;text-transform:uppercase;margin:20px 0 22px}.section h2 em{font-style:normal;color:var(--acid)}.sectiondesc{color:var(--muted);max-width:59ch;margin-bottom:24px}.archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.ticket{min-width:0;position:relative;margin:0;background:#211731;border:1px solid #66527c;display:flex;flex-direction:column}.ticket-top,.ticket-bottom{display:flex;justify-content:space-between;gap:5px;padding:11px 13px}.ticket-top{color:#dad0ef}.ticket-bottom{border-top:1px solid #66527c;color:#dad0ef;flex-wrap:wrap;margin-top:auto}.ticket .art{height:150px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle,#602fa1,#261638 70%),#281a3b}.ticket:nth-child(2) .art{background:radial-gradient(circle,#30454a,#192c34 75%)}.ticket:nth-child(3) .art{background:radial-gradient(circle,#5c3c3f,#281824 75%)}.art svg{width:100%;height:100%;transition:transform .3s}.ticket:hover svg,.ticket:focus-within svg{transform:scale(1.09)}.ticket-content{padding:14px 13px 18px}.ticket h3{font-size:clamp(20px,2.15vw,31px);line-height:1.1;letter-spacing:-.04em;margin-bottom:8px}.ticket p{color:var(--muted);font-size:14px}.ticket button{text-align:left;background:none;border:0;color:var(--acid);padding:0;font:inherit;text-decoration:underline;text-underline-offset:3px}.ticket button::after{content:" ↗"}
-.lab{background:#211538;border-block:1px solid #59417b}.lab-grid{display:grid;grid-template-columns:.77fr 1.23fr;gap:30px;align-items:start}.labpanel{border:1px solid #78638f;background:#121016;box-shadow:9px 9px 0 #131015}.labtop{display:flex;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid #66527c;color:#ded3f2}.labinner{padding:17px}.labinner .modes{margin:0 0 10px}.log{display:grid;gap:11px;padding:10px 0;min-height:185px;font:13px/1.6 var(--mono);color:#e6deed}.log p{border-left:2px solid var(--purple);padding-left:10px}.log p:last-child{border-color:var(--acid)}.labfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.labfoot .cta{font-size:14px}
-.bio{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.tags{display:flex;gap:7px;flex-wrap:wrap;padding:0;list-style:none}.tags li{padding:5px 8px;border:1px solid #6d5a80;font:12px/1.2 var(--mono);background:#241a31}.records{border-top:1px solid var(--line)}.record{padding:13px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}.record p{color:var(--muted);font-size:14px}.record span{color:var(--acid)}.contact{background:#a98aff;color:#1b102c;padding:56px 0}.contact .wrap{display:flex;gap:18px;justify-content:space-between;align-items:end;flex-wrap:wrap}.contact h2{margin-bottom:0}.contact .ghost{display:inline-flex;text-decoration:none;background:#241637;color:white;border-color:#241637}.contact .ghost:hover{background:#372056}.contact .ghost:focus-visible{outline-color:#241637}.contactlinks{display:flex;gap:10px;flex-wrap:wrap}footer{padding:20px 0;color:var(--muted)}
-dialog{color:var(--ink);background:#211731;border:1px solid #a587c2;width:min(620px,calc(100% - 34px));padding:24px;max-height:85vh;overflow:auto;box-shadow:10px 10px 0 #ad7afd44}dialog::backdrop{background:#0b0813dd;backdrop-filter:blur(5px)}dialog h2{font-size:clamp(25px,4vw,42px);line-height:1.06;margin:14px 0}dialog p{color:var(--muted);margin-bottom:15px}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dialoghead .micro{color:var(--acid)}.dialoglinks{display:flex;gap:8px;flex-wrap:wrap}.command label{display:block;margin:12px 0 7px}.command input{width:100%;background:#100e15;color:white;border:1px solid #9273ad;padding:10px}.command-list{display:grid;gap:5px;margin-top:12px}.command-list button{text-align:left}.empty{margin:10px 0}.is-hidden,[hidden]{display:none!important}
-@media(max-width:1140px){.wrap{width:calc(100% - 68px)}.hero h1{font-size:clamp(61px,9vw,118px)}}
-@media(max-width:800px){.wrap{width:calc(100% - 38px)}.hero{grid-template-columns:1fr;padding:50px 0;gap:33px}.hero h1{font-size:clamp(67px,13vw,119px)}.scope{width:min(100%,600px);box-shadow:7px 7px 0 #241831}.scope canvas{height:clamp(270px,56vw,420px)}.section{padding:58px 0}.archive{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid,.bio{grid-template-columns:1fr}.band .wrap{gap:12px}}
-@media(max-width:500px){nav{flex-wrap:wrap;gap:10px;padding:11px 0}.navlinks{order:3;flex-basis:100%;justify-content:space-between}.navlinks a{font-size:11px}.hero h1{font-size:clamp(57px,13.2vw,76px);margin:21px 0}.archive{grid-template-columns:1fr}.band .wrap span:last-of-type,.band .wrap b:last-of-type{display:none}.band .wrap{font-size:9px}.ticket .art{height:135px}.section h2,.contact h2{font-size:clamp(44px,12vw,72px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-:root{--bg:#0d0e13;--ink:#f7f4ee;--acid:#eaff70;--muted:#c2bccc;--line:#49445b}
-body{background:radial-gradient(ellipse at 78% 6%,#212043 0%,transparent 32rem),var(--bg)}
-.navshell{background:#0c0d16a0}.hero{padding-block:clamp(42px,6vw,100px)}.hero::before{background:linear-gradient(115deg,#929bff0c 1px,transparent 1px);background-size:19px 100%}
-.hero h1 span:nth-child(2){color:#eaff70;text-shadow:4px 5px 0 #6251eb}
-.scope{background:#111321;box-shadow:12px 12px 0 #222341,0 0 70px #5b5aff42}.scopescene{background-color:#151730;background-image:linear-gradient(#b697ff24 1px,transparent 1px),linear-gradient(90deg,#b697ff24 1px,transparent 1px),radial-gradient(ellipse at 50% 48%,#3f43c9b0,transparent 72%)}
-.scope .scopescene{overflow:hidden}.scope .motion-scan,.scope .motion-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;cursor:auto}.motion-scan{clip-path:circle(0px at 50% 50%);background:repeating-linear-gradient(0deg,#faf5ff 0 9px,#ebe8f2 9px 10px);color:#252149;display:grid;place-content:center;text-align:center;line-height:.88;letter-spacing:-.06em;font-family:var(--wide);font-weight:900;font-size:clamp(38px,5vw,83px);mix-blend-mode:screen;opacity:.92}.motion-scan small{display:block;margin-top:16px;font:700 10px var(--mono);letter-spacing:.18em}.motion-scan[hidden],.motion-ink[hidden]{display:none}
-#projects{overflow:hidden}.reel-ui{margin-top:25px}.reel-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.reel-steps{display:flex;gap:5px;flex-wrap:wrap}.reel-controls .mode{padding:8px 10px}.reel-controls output{margin-left:auto;color:var(--muted)}.reel-stage.is-reel{perspective:1150px;min-height:362px;display:grid;grid-template-areas:"stack";grid-template-columns:minmax(0,1fr);align-items:stretch;touch-action:pan-y;padding:10px 26px 15px;isolation:isolate}
-.is-reel .ticket{grid-area:stack;width:min(100%,525px);justify-self:center;--shift:clamp(110px,22vw,285px);transform:translate3d(0,0,0) rotateY(0);transition:transform .62s cubic-bezier(.18,.78,.2,1),opacity .45s ease;box-shadow:0 15px 40px #0007}
-.is-reel .ticket[data-side="before"]{transform:translate3d(calc(-1 * var(--shift)),12px,-210px) rotateY(39deg);opacity:.48;z-index:0}
-.is-reel .ticket[data-side="after"]{transform:translate3d(var(--shift),12px,-210px) rotateY(-39deg);opacity:.48;z-index:0}
-.is-reel .ticket[data-side="front"]{opacity:1;z-index:1}
-.is-reel .ticket .art{height:190px}.is-reel .ticket .art::after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ad97ff66,transparent 60%);pointer-events:none}.is-reel .ticket[data-side="front"] .art::after{animation:foil .68s ease both}@keyframes foil{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}}
-.tunnel{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;background:#121126;padding:0;box-shadow:none}.tunnel canvas{display:block;width:100%;height:100%}.tunnel .tunnel-copy{pointer-events:none;display:grid;place-items:center;position:absolute;inset:0;color:#eaff70;text-align:center;line-height:.92;text-transform:uppercase;font:900 clamp(36px,8vw,120px)/.85 var(--wide);letter-spacing:-.07em;text-shadow:0 3px 16px #000}.tunnel .ghost{position:absolute;top:18px;right:18px}.tunnel::backdrop{background:#111121}
-@media(max-width:800px){.reel-stage.is-reel{padding-inline:10px}.is-reel .ticket{width:min(79%,525px);--shift:clamp(85px,21vw,260px)}}
-@media(max-width:500px){.is-reel .ticket{width:100%;--shift:95px}.is-reel .ticket .art{height:146px}.reel-stage.is-reel{min-height:320px;padding-inline:0}.is-reel .ticket:not([data-side="front"]){opacity:0}.reel-controls output{width:100%;margin-left:0}}
-@media(prefers-reduced-motion:reduce){.is-reel .ticket[data-side="front"] .art::after{animation:none}.motion-scan,.motion-ink{display:none!important}}
-</style></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a>
-<header class="navshell"><nav class="wrap" aria-label="Main navigation"><a class="mark" href="#top"><i aria-hidden="true">∿</i><span>ARG<span class="micro"> / PORTFOLIO</span></span></a>
-<div class="navlinks micro"><a href="#projects">01 Work</a><a href="#ai-hub">02 Replay</a><a href="#about">03 Profile</a><a href="#contact">04 Contact</a></div><button class="ghost cmd micro" type="button">Terminal <kbd>/</kbd></button></nav></header>
-<main id="main"><section class="hero wrap" aria-labelledby="hero-title"><div><p class="micro stamp">Amrit Raj Garg / Cybersecurity &amp; Backend</p><h1 id="hero-title"><span>Trust</span><span>nothing.</span><span>Verify.</span></h1><p class="lead"><strong>I’m Amrit.</strong> I study cybersecurity and forensics at UPES and build with Java, Spring Boot and AWS. I’m interested in what happens when a real system has to decide who gets access.</p>
-<div class="actions"><a class="cta" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><button id="launch" type="button" class="ghost micro" hidden>Launch flythrough ↗</button><a href="#ai-hub">Try the security replay</a></div></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amrit Raj Garg / Signal Archive</title><meta name="theme-color" content="#0d0e13">
+<meta name="description" content="Explore Amrit Raj Garg’s cybersecurity and digital forensics projects, play a forensic timeline case and get in touch.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/signal.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/site.js"></script><script defer src="assets/observatory.js"></script><script defer src="assets/game.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="navshell"><nav class="wrap" aria-label="Main navigation">
+<a class="mark" href="#home" aria-label="Amrit Raj Garg, home"><i aria-hidden="true">∿</i><span>ARG<span class="micro"> / Portfolio</span></span></a>
+<div class="navlinks micro"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#lab">Field lab</a><a href="#about">About</a><a href="#contact">Contact</a></div><button class="ghost cmd micro" type="button" hidden>Terminal <kbd>/</kbd></button></nav></header>
+<main id="main" tabindex="-1"><section id="home" class="hero wrap" tabindex="-1" aria-labelledby="hero-title"><div><p class="micro stamp">Amrit Raj Garg / Cybersecurity &amp; forensics</p><h1 id="hero-title"><span>Trust</span><span>nothing.</span><span>Verify.</span></h1><p class="lead"><strong>I’m Amrit.</strong> I’m a final-year student at UPES. I build tools to investigate network traffic, trace access decisions and preserve digital evidence.</p>
+<div class="actions"><a class="cta" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><button id="launch" type="button" class="ghost micro" hidden>Launch flythrough ↗</button><a href="#lab">Play the field lab</a></div></div>
 <figure class="scope" aria-labelledby="scope-title"><div class="scopebar"><span class="micro">ARG / Signal observatory</span><button class="ghost micro" type="button" id="pause" aria-pressed="false">Pause motion</button></div>
 <div class="scopescene"><span class="corner tl" aria-hidden="true">+ FIG / 001</span><canvas tabindex="0" id="orbit" aria-label="Interactive wireframe view. Drag horizontally or use the arrow keys to rotate." aria-describedby="scope-title"><span>Interactive wireframe illustration</span></canvas><div class="motion-scan" id="motion-scan" aria-hidden="true" hidden>ACCESS<br>BOUNDARY<small>ARG / OPTICAL LAYER</small></div><canvas id="motion-ink" class="motion-ink" aria-hidden="true" hidden></canvas><span class="corner br" id="scope-hint">DRAG ↔ ROTATE</span></div>
 <figcaption class="scopetext"><strong id="scope-title">Identity / The access boundary</strong><p id="scope-copy" aria-live="polite">Verify identity and role before allowing access.</p><div class="modes" aria-label="Observatory modes"><button class="mode micro" data-scope="0" aria-pressed="true">01 Identity</button><button class="mode micro" data-scope="1" aria-pressed="false">02 Cloud</button><button class="mode micro" data-scope="2" aria-pressed="false">03 Signals</button></div></figcaption></figure></section>
-<div class="band"><div class="wrap micro"><span>Dehradun, India</span><b aria-hidden="true">✳</b><span>Identity &amp; access</span><b aria-hidden="true">✳</b><span>Cloud security</span><b aria-hidden="true">✳</b><span>Java backend</span></div></div>
-<section id="projects" class="section wrap"><p class="micro sectionline">01 / Project archive</p><h2>Selected <em>work.</em></h2><p class="sectiondesc">Open a project to see what it does, how it was built, and where to try it.</p>
-<div class="reel-ui" hidden><div class="reel-controls" aria-label="Project gallery controls"><button class="ghost micro" id="reel-prev" aria-label="Previous project">←</button><div class="reel-steps" aria-label="Jump to project"><button class="mode micro" data-frame="0" aria-pressed="true">01 Identity</button><button class="mode micro" data-frame="1" aria-pressed="false">02 Cloud</button><button class="mode micro" data-frame="2" aria-pressed="false">03 Java</button></div><button class="ghost micro" id="reel-next" aria-label="Next project">→</button><output class="micro" id="reel-status" aria-live="polite"></output></div></div><div class="archive reel-stage" id="reel">
-<article class="ticket"><div class="micro ticket-top"><span>01 / Identity</span><span>Team prototype</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 280 140"><g fill="none" stroke="#b79bff" opacity=".62"><path d="M140 15l83 31-14 67-69 18-69-18-14-67z"/><path d="M140 27l69 26-12 51-57 16-57-16-12-51z"/><path d="M140 0v140M0 70h280" stroke-dasharray="3 6"/><circle cx="140" cy="70" r="46"/></g><path d="M140 37l22 12v17c0 18-9 28-22 36-13-8-22-18-22-36V49z" fill="#221637" stroke="#e9ff66" stroke-width="2"/><path d="m129 68 8 8 14-18" fill="none" stroke="#e9ff66" stroke-width="3"/></svg></div><div class="ticket-content"><h3>Zero Trust Enterprise Access</h3><p>Spring Boot, JWT, multi-factor authentication and role-based access.</p></div><div class="micro ticket-bottom"><span>Access control</span><button data-case="zero" aria-label="Open project: Zero Trust Enterprise Access">Open project</button></div></article>
-<article class="ticket"><div class="micro ticket-top"><span>02 / Cloud</span><span>AWS coursework</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 280 140"><g fill="none" stroke="#8decd7" opacity=".68"><path d="m140 24 86 40-86 40-86-40zM54 78l86 40 86-40M54 91l86 40 86-40"/><path d="M35 69h210M140 10v122" stroke-dasharray="3 6"/></g><path d="M126 68h-12a9 9 0 0 1-1-18 14 14 0 0 1 26-7 11 11 0 0 1 16 9 8 8 0 0 1 0 16h-14" fill="none" stroke="#e9ff66" stroke-width="2"/><path d="M134 82V59m-6 6 6-6 6 6" stroke="#e9ff66" fill="none" stroke-width="2"/></svg></div><div class="ticket-content"><h3>Campus Feedback Portal</h3><p>An Amplify-hosted feedback form and a separate S3 security exercise.</p></div><div class="micro ticket-bottom"><span>Cloud security</span><button data-case="cloud" aria-label="Open project: Campus Feedback Portal">Open project</button></div></article>
-<article class="ticket"><div class="micro ticket-top"><span>03 / Java</span><span>Course capstone</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 280 140"><g fill="none" stroke="#f3a7a8" opacity=".66"><path d="M55 30h170v80H55zM65 40h150v60H65zM140 12v116M28 70h224" stroke-dasharray="4 5"/><path d="M83 50h34v14H83zm0 27h34v14H83zm80-27h34v14h-34zm0 27h34v14h-34z"/><path d="m117 57 46 27m-46 0 46-27"/></g><circle cx="140" cy="70" r="20" fill="#301e2a" stroke="#e9ff66" stroke-width="2"/><path d="M130 70h20m-10-10v20" stroke="#e9ff66" stroke-width="2"/></svg></div><div class="ticket-content"><h3>Online Marketplace</h3><p>A Java Swing marketplace. The linked capstone uses local file storage.</p></div><div class="micro ticket-bottom"><span>Desktop app</span><button data-case="java" aria-label="Open project: Online Marketplace">Open project</button></div></article>
-</div></section>
-<section id="ai-hub" class="section lab"><div class="wrap lab-grid"><div><p class="micro sectionline">02 / Defensive simulation</p><h2>Decision <em>replay.</em></h2><p class="sectiondesc">Step through how a simple security control makes a decision. Every event is fictional and runs entirely in your browser.</p></div>
-<div class="labpanel"><div class="labtop micro"><span>Operations console</span><span>Local simulation</span></div><div class="labinner"><div class="modes" aria-label="Replay scenario"><button class="mode micro" data-lab="0" aria-pressed="true">Role check</button><button class="mode micro" data-lab="1" aria-pressed="false">Storage access</button><button class="mode micro" data-lab="2" aria-pressed="false">Audit review</button></div><div id="lab-log" class="log" aria-live="polite" aria-atomic="true"><p>01 / A guest account requests an internal report.</p></div><div class="labfoot"><button id="next" class="cta" type="button">Next event →</button><button id="reset" class="ghost micro" type="button">Reset</button><span class="micro" id="lab-count">01 / 03</span></div></div></div></div></section>
-<section id="about" class="section wrap"><p class="micro sectionline">03 / Profile</p><h2>Off the <em>console.</em></h2><div class="bio"><div><p class="sectiondesc">I’m pursuing a B.Tech in Computer Science &amp; Engineering at UPES, specializing in Cyber Security and Forensics. My work spans access control, cloud configuration and technical communication.</p><ul class="tags" id="skills" aria-label="Technical focus"><li>Java</li><li>Spring Boot</li><li>Python</li><li>SQL</li><li>Git</li><li>Wireshark</li><li>AWS</li><li>RBAC</li></ul></div><div class="records" id="education"><div class="record"><span class="micro">Internship</span><strong>Cybersecurity Content &amp; Research Intern · InfoSec Dot</strong><p>Researched cybersecurity topics and contributed to case studies and newsletters.</p></div><div class="record"><span class="micro">UPES Career Services</span><strong>Lead Enabler &amp; Senior Mentor</strong><p>Tracked internship applications and supported first- and second-year students. Recognized with the Lead Changemaker Award at Prasasthi ’26.</p></div><div class="record"><span class="micro">Student leadership</span><strong>Executive Board Member &amp; former CSR Head · UPES ACM</strong></div></div></div></section></main>
-<section class="contact" id="contact"><div class="wrap"><div><p class="micro">04 / Contact</p><h2>Get in touch.</h2></div><div class="contactlinks"><a class="ghost" href="https://www.linkedin.com/in/amritrajgarg/">LinkedIn ↗</a><a class="ghost" href="https://github.com/AmritRajGarg">GitHub ↗</a></div></div></section>
-<footer class="wrap micro">Amrit Raj Garg / Signal Archive</footer>
-<dialog id="case-dialog" aria-labelledby="case-title"><div class="dialoghead"><span id="case-label" class="micro">Project dossier</span><form method="dialog"><button class="ghost micro" autofocus>Close ×</button></form></div><h2 id="case-title"></h2><p id="case-copy"></p><div id="case-links" class="dialoglinks"></div></dialog>
-<dialog id="command" class="command" aria-labelledby="command-title"><div class="dialoghead"><span class="micro">ARG / Terminal</span><form method="dialog"><button class="ghost micro">Close ×</button></form></div><h2 id="command-title">Jump to a section</h2><label for="command-input" class="micro">Filter commands</label><input id="command-input" autofocus placeholder="Try “projects” or “contact”" autocomplete="off"><div class="command-list"><button class="ghost" data-go="projects">projects / Open the project archive</button><button class="ghost" data-go="ai-hub">replay / Run a defensive simulation</button><button class="ghost" data-go="about">profile / Experience and leadership</button><button class="ghost" data-go="contact">contact / Find my links</button></div><p class="empty" hidden>No matching commands.</p></dialog>
-<dialog class="tunnel" id="tunnel" aria-label="Archive flythrough"><canvas id="tunnel-canvas" aria-hidden="true"></canvas><div class="tunnel-copy" aria-hidden="true">Enter the<br>archive</div><button type="button" class="ghost" id="tunnel-skip">Skip flythrough</button></dialog>
-<script>
-(() => {
-'use strict';
-const one = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
-const cases = {
-  zero: {name:'Zero Trust Secure Enterprise Access System',type:'01 / Identity',copy:'Our team built a Spring Boot prototype that verifies requests with JWT and multi-factor authentication, checks access by role, and logs events for monitoring. This is the version documented in our HackAmerica submission.',links:[['Project write-up & screenshots','https://devpost.com/software/zero-trust-secure-enterprise-access-system']]},
-  cloud: {name:'Campus Feedback Portal',type:'02 / Cloud security',copy:'The static feedback form validates input and renders submitted values as text. It does not save submissions. In a separate Amazon S3 exercise, I configured public-access blocking, default encryption and versioning, then checked that an unauthenticated request was denied.',links:[['Source repository','https://github.com/AmritRajGarg/Campus_Feedback_Website'],['Live AWS demo','https://main.d3ocvak96esh6p.amplifyapp.com/']]},
-  java: {name:'Online Marketplace',type:'03 / Java capstone',copy:'A Java Swing capstone that models an online marketplace in a desktop interface. The public repository documents Java I/O for persistence.',links:[['Source repository','https://github.com/AmritRajGarg/OOPS_Capstone_Project']]}
-};
-const dossier = one('#case-dialog');
-all('[data-case]').forEach((button) => button.addEventListener('click', () => {
-  const item=cases[button.dataset.case];
-  one('#case-label').textContent=item.type;
-  one('#case-title').textContent=item.name;
-  one('#case-copy').textContent=item.copy;
-  one('#case-links').replaceChildren(...item.links.map(([label,url])=>{
-    const a=document.createElement('a');a.href=url;a.className='cta';a.textContent=label+' ↗';return a;
-  }));
-  if (!dossier.open) dossier.showModal();
-}));
-const cmd=one('#command'), query=one('#command-input'), buttons=all('[data-go]');
-function filter(){
-  const q=query.value.trim().toLowerCase();
-  buttons.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));
-  one('.empty').hidden=buttons.some(b=>!b.hidden);
-}
-function openCommand(){
-  if(cmd.open||dossier.open)return;
-  query.value='';filter();cmd.showModal();query.focus();
-}
-one('.cmd').addEventListener('click',openCommand);
-document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
-  if(e.key==='/' && !e.target.closest('input,textarea,select,[contenteditable]') && !cmd.open && !dossier.open){
-    e.preventDefault();openCommand();
-  }
-});
-query.addEventListener('input',filter);
-query.addEventListener('keydown',e=>{
-  const matches=buttons.filter(b=>!b.hidden);
-  if(e.key==='Enter'||e.key==='ArrowDown'){
-    e.preventDefault();if(matches[0]) e.key==='Enter'?matches[0].click():matches[0].focus();
-  }
-});
-buttons.forEach(b=>b.addEventListener('click',()=>{
-  const target=document.getElementById(b.dataset.go);
-  cmd.close();location.hash=target.id;
-  target.tabIndex=-1;target.focus({preventScroll:true});
-}));
-const stories=[
-  ['A guest account requests an internal report.','The access policy requires the analyst role. The guest role does not match.','Access denied. The system records the decision for review.'],
-  ['An anonymous visitor requests a private object.','The storage access policy does not permit anonymous reads.','No object is returned. The control prevented public access.'],
-  ['An analyst reviews a set of recorded access events.','Several denials are grouped together for review. Repetition alone does not establish why they happened.','The analyst flags the pattern for follow-up and checks account and application context.']
-];
-let scenario=0, step=0;
-function renderLog(){
-  const events=stories[scenario];
-  one('#lab-log').replaceChildren(...events.slice(0,step+1).map((line,i)=>{
-    const p=document.createElement('p');p.textContent='0'+(i+1)+' / '+line;return p;
-  }));
-  one('#lab-count').textContent='0'+(step+1)+' / 0'+events.length;
-  one('#next').textContent=step===events.length-1?'Replay complete':'Next event →';
-  one('#next').disabled=step===events.length-1;
-}
-all('[data-lab]').forEach(b=>b.addEventListener('click',()=>{
-  scenario=Number(b.dataset.lab);step=0;
-  all('[data-lab]').forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
-  renderLog();
-}));
-one('#next').addEventListener('click',()=>{if(step<stories[scenario].length-1){step++;renderLog();}});
-one('#reset').addEventListener('click',()=>{step=0;renderLog();one('#next').focus();});
-const canvas=one('#orbit'), ctx=canvas.getContext('2d');
-const views=[
-  ['Identity / The access boundary','Verify identity and role before allowing access.','#e9ff66','#ab87ff'],
-  ['Cloud / Layers of protection','Control public access, configure encryption and keep object versions.','#77fbd5','#a9acff'],
-  ['Signals / From event to review','Log decisions and give analysts context to investigate.','#ff9bcd','#edacff']
-];
-let scene=0;
-all('[data-scope]').forEach(b=>b.addEventListener('click',()=>{
-  scene=Number(b.dataset.scope);
-  one('#scope-title').textContent=views[scene][0];one('#scope-copy').textContent=views[scene][1];
-  all('[data-scope]').forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
-  paint();
-}));
-const preference=matchMedia('(prefers-reduced-motion: reduce)'), pause=one('#pause');
-let paused=preference.matches, phase=.45, last=0, ticket=0, onScreen=true, cssW=1, cssH=1, scale=1, drag=null;
-function syncPause(){pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Play motion':'Pause motion';}
-function frame(t){
-  ticket=0;
-  if(last) phase+=Math.min(36,t-last)*.00043;
-  last=t;paint();schedule();
-}
-function schedule(){
-  if(!ctx||paused||!onScreen||document.hidden||ticket||drag)return;
-  ticket=requestAnimationFrame(frame);
-}
-function stop(){if(ticket)cancelAnimationFrame(ticket);ticket=0;last=0;}
-pause.addEventListener('click',()=>{paused=!paused;syncPause();paused?stop():schedule();});
-preference.addEventListener('change',e=>{paused=e.matches;syncPause();paused?stop():schedule();});
-syncPause();
-function resize(){
-  if(!ctx)return;
-  const bounds=canvas.getBoundingClientRect();cssW=Math.max(1,bounds.width);cssH=Math.max(1,bounds.height);
-  scale=Math.min(devicePixelRatio||1,2);
-  canvas.width=Math.round(cssW*scale);canvas.height=Math.round(cssH*scale);paint();
-}
-function paint(){
-  if(!ctx)return;
-  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,cssW,cssH);
-  const w=cssW,h=cssH,R=Math.min(w,h)*.34, cx=w/2,cy=h*.49, [,,key,wire]=views[scene];
-  const co=Math.cos(phase),si=Math.sin(phase);
-  function proj([x,y,z]){
-    const X=x*co+z*si, Z=-x*si+z*co, Y=y*.94-Z*.342, depth=y*.342+Z*.94;
-    const f=3.7/(3.7-depth);
-    return [cx+X*R*f,cy+Y*R*f,depth];
-  }
-  function stroke(pts,col,alpha,width=1){ctx.beginPath();pts.map(proj).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();ctx.globalAlpha=1;}
-  function loop(f,n=72){return Array.from({length:n+1},(_,i)=>f(i*2*Math.PI/n));}
-  function dot(p,col,s){const [x,y]=proj(p);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,s,0,Math.PI*2);ctx.fill();}
-  ctx.beginPath();ctx.ellipse(cx,cy,R*1.16,R*1.16,0,0,Math.PI*2);ctx.strokeStyle='#e7ccff55';ctx.setLineDash([2,7]);ctx.stroke();ctx.setLineDash([]);
-  ctx.beginPath();ctx.moveTo(cx,14);ctx.lineTo(cx,h-16);ctx.moveTo(15,cy);ctx.lineTo(w-15,cy);ctx.strokeStyle='#e7ccff39';ctx.stroke();
-  if(scene===0){
-    for(let j=0;j<12;j++){const k=j*Math.PI/6;stroke(loop(a=>[Math.cos(a)*Math.cos(k),Math.sin(a),Math.cos(a)*Math.sin(k)]),wire,.64);}
-    for(let j=-4;j<=4;j++){const y=j/5,r=Math.sqrt(1-y*y);stroke(loop(a=>[r*Math.cos(a),y,r*Math.sin(a)]),wire,.65);}
-    stroke(loop(a=>[1.29*Math.cos(a),.22*Math.sin(a),1.29*Math.sin(a)]),key,.85,1.4);
-    for(let i=0;i<3;i++){const a=phase*1.3+i*2.094;dot([1.29*Math.cos(a),.22*Math.sin(a),1.29*Math.sin(a)],key,4);}
-  } else if(scene===1){
-    for(let j=0;j<5;j++){
-      const y=(j-2)*.36, rad=1.04-j*.075;
-      const square=loop(a=>[rad*Math.cos(a+Math.PI/4),y,rad*Math.sin(a+Math.PI/4)],4);
-      stroke(square,j===2?key:wire,.9,j===2?2:1);
-      square.slice(0,4).forEach(p=>dot(p,j===2?key:wire,j===2?3.7:2));
-    }
-    for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;stroke([[1.04*Math.cos(a),-.72,1.04*Math.sin(a)],[.74*Math.cos(a),.72,.74*Math.sin(a)]],wire,.6);}
-    stroke(loop(a=>[1.25*Math.cos(a),.08,1.25*Math.sin(a)]),key,.58);
-  } else {
-    for(let j=0;j<8;j++){
-      const y=(j-3.5)*.19;
-      stroke(loop(a=>{const r=.79+.15*Math.cos(5*a+j*.55+phase);return [r*Math.cos(a),y+.09*Math.sin(3*a+j*.4),r*Math.sin(a)];}),j===3||j===4?key:wire,.8,j===4?2:1);
-    }
-    stroke(loop(a=>[1.23*Math.cos(a),.12*Math.sin(a),1.23*Math.sin(a)]),wire,.6);
-    for(let i=0;i<4;i++){const a=phase*1.5+i*Math.PI/2;dot([1.23*Math.cos(a),.12*Math.sin(a),1.23*Math.sin(a)],key,3.4);}
-  }
-  ctx.font='10px monospace';ctx.fillStyle='#eee2fd';ctx.fillText(['ID / 01','S3 / 02','LOG / 03'][scene],12,h-17);
-}
-canvas.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);stop();
-});
-canvas.addEventListener('pointermove',e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  phase+=(e.clientX-drag.x)*.013;drag.x=e.clientX;paint();
-});
-function endDrag(e){if(drag&&drag.id===e.pointerId){drag=null;schedule();}}
-['pointerup','pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,endDrag));
-canvas.addEventListener('keydown',e=>{
-  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-  e.preventDefault();phase+=e.key==='ArrowLeft'?-.16:.16;paint();
-});
-if(ctx){
-  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
-  else addEventListener('resize',resize);
-  if('IntersectionObserver' in window)new IntersectionObserver(([item])=>{onScreen=item.isIntersecting;onScreen?schedule():stop();}).observe(canvas);
-  document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule());
-  resize();schedule();
-}else{pause.disabled=true;}
-})();
-</script>
-<script>
-(() => {
-'use strict';
-const $=id=>document.getElementById(id), all=(s,p=document)=>[...p.querySelectorAll(s)];
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const reel=$('reel'), cards=all('.ticket',reel), controls=all('[data-frame]'), size=cards.length;
-let current=0, start=null;
-function activate(index){
-  current=(index+size)%size;
-  const prev=(current+size-1)%size;
-  cards.forEach((card,i)=>{
-    card.dataset.side=i===current?'front':i===prev?'before':'after';
-    card.inert=i!==current;
-    if(i===current)card.removeAttribute('aria-hidden');else card.setAttribute('aria-hidden','true');
-  });
-  controls.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
-  $('reel-status').textContent='0'+(current+1)+' / 0'+size+' · '+cards[current].querySelector('h3').textContent;
-}
-if(size===3){
-  document.querySelector('.reel-ui').hidden=false;reel.classList.add('is-reel');
-  reel.tabIndex=0;reel.setAttribute('aria-label','Project gallery. Use left and right arrow keys or swipe to rotate.');
-  $('reel-prev').addEventListener('click',()=>activate(current-1));$('reel-next').addEventListener('click',()=>activate(current+1));
-  controls.forEach((b,i)=>b.addEventListener('click',()=>activate(i)));
-  reel.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();reel.focus({preventScroll:true});activate(current+(e.key==='ArrowRight'?1:-1));}
-  });
-  reel.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0||e.target.closest('button,a'))return;
-    start=[e.clientX,e.clientY,e.pointerId];reel.setPointerCapture(e.pointerId);
-  });
-  reel.addEventListener('pointerup',e=>{
-    if(!start||start[2]!==e.pointerId)return;
-    const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
-    if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25)activate(current+(dx<0?1:-1));
-  });
-  reel.addEventListener('pointercancel',()=>{start=null;});
-  activate(0);
-}
-const orbit=$('orbit'), scanner=$('motion-scan'), field=$('motion-ink'), ctx=field.getContext('2d'), hint=$('scope-hint');
-let f=0, last=0, target=null, point=null, pressure=0, sparks=[], down=null;
-function queue(){if(!f&&!motion.matches)f=requestAnimationFrame(draw);}
-function draw(time){
-  f=0;
-  const dt=last?Math.min(34,time-last):16;last=time;
-  const bounds=orbit.getBoundingClientRect(), {width:w,height:h}=bounds;
-  if(w<1||h<1)return;
-  pressure+=((target?1:0)-pressure)*Math.min(1,dt/80);
-  if(target){
-    if(!point)point=[...target];
-    else{point[0]+=(target[0]-point[0])*Math.min(1,dt/40);point[1]+=(target[1]-point[1])*Math.min(1,dt/40);}
-  }
-  if(point&&pressure>.018){
-    scanner.hidden=false;
-    const radius=Math.min(106,w*.24)*pressure;
-    const stretch=target?Math.min(31,Math.hypot(target[0]-point[0],target[1]-point[1])*.45):0;
-    const angle=target?Math.atan2(target[1]-point[1],target[0]-point[0]):0;
-    const shape=Array.from({length:28},(_,i)=>{
-      const a=i*Math.PI/14,r=radius*(1+.11*Math.sin(a*4+time/150)+.075*Math.cos(a*3-time/110))+stretch*Math.cos(a-angle);
-      return (point[0]+Math.cos(a)*r).toFixed(1)+'px '+(point[1]+Math.sin(a)*r).toFixed(1)+'px';
-    });
-    scanner.style.clipPath='polygon('+shape.join(',')+')';
-  }else{scanner.hidden=true;if(!target)point=null;}
-  if(ctx&&sparks.length){
-    field.hidden=false;const d=Math.min(window.devicePixelRatio||1,1.5), W=Math.round(w*d), H=Math.round(h*d);
-    if(field.width!==W||field.height!==H){field.width=W;field.height=H;}
-    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
-    sparks=sparks.filter(p=>p.life>0);
-    for(const p of sparks){
-      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.96,dt/16);p.vy+=dt*.00017;p.life-=dt;
-      ctx.globalAlpha=Math.max(0,p.life/760);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);
-    }
-    ctx.globalAlpha=1;
-    sparks=sparks.filter(p=>p.life>0);field.hidden=!sparks.length;
-  }else field.hidden=true;
-  if(target||pressure>.018||sparks.length)queue();else last=0;
-}
-orbit.addEventListener('pointermove',e=>{
-  if(e.pointerType==='mouse'&&!motion.matches){
-    const box=orbit.getBoundingClientRect();target=[e.clientX-box.left,e.clientY-box.top];queue();
-  }
-});
-orbit.addEventListener('pointerleave',()=>{target=null;queue();});
-orbit.addEventListener('lostpointercapture',()=>{
-  if(!orbit.matches(':hover')){target=null;queue();}
-});
-orbit.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)down=[e.clientX,e.clientY,e.pointerId];});
-orbit.addEventListener('pointercancel',()=>{down=null;});
-orbit.addEventListener('pointerup',e=>{
-  if(!down||down[2]!==e.pointerId)return;
-  const move=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;
-  if(move>8||!ctx||motion.matches)return;
-  const box=orbit.getBoundingClientRect(), x=e.clientX-box.left,y=e.clientY-box.top;
-  for(let i=0;i<65;i++){
-    const a=Math.random()*Math.PI*2,v=.05+Math.pow(Math.random(),.6)*.41;
-    sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:380+Math.random()*380,s:1+Math.random()*3,c:['#efff75','#a68fff','#fff'][i%3]});
-  }
-  if(sparks.length>180)sparks=sparks.slice(-180);queue();
-});
-function resetEffects(){
-  hint.textContent=motion.matches?'DRAG ↔ ROTATE':'MOVE TO REVEAL / CLICK TO BURST';
-  if(motion.matches){
-    if(f)cancelAnimationFrame(f);f=0;last=0;target=null;point=null;pressure=0;sparks=[];scanner.hidden=true;field.hidden=true;
-  }
-}
-motion.addEventListener('change',resetEffects);resetEffects();
-const launch=$('launch'), tunnel=$('tunnel'), screen=$('tunnel-canvas'), tctx=screen.getContext('2d');
-let flight=0, begin=null;
-function land(){
-  if(flight)cancelAnimationFrame(flight);flight=0;begin=null;
-  if(tunnel.open)tunnel.close();
-  const project=$('projects');
-  if(location.hash!=='#projects')location.hash='projects';
-  project.scrollIntoView({behavior:'instant',block:'start'});
-  project.tabIndex=-1;project.focus({preventScroll:true});
-}
-function fly(t){
-  flight=0;if(!tunnel.open)return;
-  if(begin===null)begin=t;
-  const progress=Math.min(1,(t-begin)/990), w=screen.width,h=screen.height,cx=w/2,cy=h/2;
-  tctx.fillStyle='#151230';tctx.fillRect(0,0,w,h);
-  const vanishing=Math.min(w,h)*.22,corners=8;
-  for(let j=0;j<21;j++){
-    const d=1-(j/21+progress*1.5)%1, radius=vanishing/(.13+d*3.1), twist=progress*.4+d*.75;
-    tctx.beginPath();
-    for(let i=0;i<=corners;i++){
-      const angle=twist+i*Math.PI*2/corners,x=cx+radius*Math.cos(angle)*1.52,y=cy+radius*Math.sin(angle);
-      if(i===0)tctx.moveTo(x,y);else tctx.lineTo(x,y);
-    }
-    tctx.strokeStyle=j%4===0?'#eaff70':'#8f78fb';tctx.globalAlpha=(1-d*.7)*.7;tctx.lineWidth=j%4===0?2:1;tctx.stroke();
-  }
-  tctx.globalAlpha=1;
-  if(progress<1)flight=requestAnimationFrame(fly);else land();
-}
-if(tctx&&typeof tunnel.showModal==='function'){
-  launch.hidden=false;
-  launch.addEventListener('click',()=>{
-    if(tunnel.open)return;
-    if(motion.matches){land();return;}
-    tunnel.showModal();$('tunnel-skip').focus();
-    const d=Math.min(window.devicePixelRatio||1,1.5);
-    screen.width=Math.round(innerWidth*d);screen.height=Math.round(innerHeight*d);
-    flight=requestAnimationFrame(fly);
-  });
-  $('tunnel-skip').addEventListener('click',land);
-  tunnel.addEventListener('cancel',e=>{e.preventDefault();land();});
-  motion.addEventListener('change',e=>{if(e.matches&&tunnel.open)land();});
-}
-})();
+<div class="band"><div class="wrap micro"><span>Dehradun, India</span><b aria-hidden="true">✳</b><span>Identity &amp; access</span><b aria-hidden="true">✳</b><span>Cloud security</span><b aria-hidden="true">✳</b><span>5G forensics</span></div></div>
 
-</script>
+<section id="projects" class="section wrap" tabindex="-1"><p class="micro sectionline">01 / Project archive</p><h2>Selected <em>work.</em></h2><p class="sectiondesc">Open a dossier to explore the investigation, its tools and the evidence behind it.</p>
+<div class="dossiers"><details id="tracecore" class="dossier">
+    <summary><span class="thumb signal"><img loading="lazy" src="assets/tracecore-overview.png" alt=""></span>
+    <span class="project-text"><span class="micro">01 / Network forensics</span><strong>TraceCore 5G</strong><span class="short">A workbench for tracing 5G packet captures and system logs back to the evidence behind a finding.</span></span>
+    <span class="expand" aria-hidden="true"></span></summary>
+    <div class="casebody"><aside><div><span class="micro eyebrow">Context</span><p>Laboratory workbench</p></div><div><span class="micro eyebrow">Tools</span><p>Python · Scapy · TShark · Starlette · ECharts</p></div>
+    <div class="sources"><a class="textlink" href="https://github.com/AmritRajGarg/Tracecore-5g-forensics">Source repository <span aria-hidden="true">↗</span></a><a class="textlink" href="https://github.com/AmritRajGarg/Tracecore-5g-forensics/blob/main/docs/ARCHITECTURE.md">Architecture <span aria-hidden="true">↗</span></a><a class="textlink" href="https://github.com/AmritRajGarg/Tracecore-5g-forensics/blob/main/docs/VALIDATION_REPORT.md">Validation report <span aria-hidden="true">↗</span></a></div></aside>
+    <article><h3>How do you follow a signal back to its source?</h3><section><h4>The problem</h4><p>A packet capture and a core-network log describe different parts of the same event. To make sense of them together, an investigator needs a shared clock and a record of where each observation came from.</p></section><section><h4>From capture to finding</h4><p>TraceCore preserves a copy of the input and records its SHA-256 digest. Scapy and TShark extract packet fields. The engine puts packet and log events on a UTC timeline and applies ten deterministic rules to highlight patterns for review.</p></section><figure class="evidence"><img loading="lazy" src="assets/tracecore-overview.png" width="1366" height="768" alt="TraceCore overview, captured from the project’s investigation dashboard."><figcaption>TraceCore overview, captured from the project’s investigation dashboard.</figcaption></figure><section><h4>What the analyst can inspect</h4><p>The investigation dashboard exposes GTP-U tunnels, SCTP signalling, NGAP messages and observable NAS metadata. Analysts can follow a finding to related events and export a PDF, HTML or JSON report.</p></section><section><h4>Validation and limits</h4><p>The project’s validation report records 27 passing tests, including evidence-integrity checks and benign traffic controls. A rule match calls for interpretation. Protected NAS content stays encrypted, and the documented results establish neither radio interception nor a completed live Open5GS lab run.</p></section></article></div>
+    </details><details id="zero-trust" class="dossier">
+    <summary><span class="thumb boundary"><img loading="lazy" src="assets/boundary.svg" alt=""></span>
+    <span class="project-text"><span class="micro">02 / Identity & access</span><strong>Zero Trust Access</strong><span class="short">A team prototype exploring how identity, role and audit history shape an access decision.</span></span>
+    <span class="expand" aria-hidden="true"></span></summary>
+    <div class="casebody"><aside><div><span class="micro eyebrow">Context</span><p>Team prototype</p></div><div><span class="micro eyebrow">Tools</span><p>Java · Spring Boot · JWT · TOTP</p></div>
+    <div class="sources"><a class="textlink" href="https://github.com/AmritRajGarg/ZTNA-Minor_Project">Source repository <span aria-hidden="true">↗</span></a><a class="textlink" href="https://devpost.com/software/zero-trust-secure-enterprise-access-system">Team submission <span aria-hidden="true">↗</span></a></div></aside>
+    <article><h3>What should a system check before opening a resource?</h3><section><h4>Access by role</h4><p>Our team explored an enterprise application where a guest, analyst and administrator need different levels of access. The design brings identity verification and least-privilege checks into the request path.</p></section><section><h4>A decision with a record</h4><p>Our HackAmerica submission describes a Spring Boot prototype with time-based multi-factor authentication, JWT validation, role checks and access logging. Monitoring those decisions gives an analyst context for reviewing unusual activity.</p></section><section><h4>Project record</h4><p>I worked with Ojasvi Tadiyal and Ayush Dhingra on the submitted prototype. The public GitHub repository outlines the architecture. The team write-up documents the prototype and distinguishes its current scope from proposed database and alerting integrations.</p></section></article></div>
+    </details><details id="campus-feedback" class="dossier">
+    <summary><span class="thumb storage"><img loading="lazy" src="assets/campus-overview.png" alt=""></span>
+    <span class="project-text"><span class="micro">03 / Cloud security</span><strong>Campus Feedback Portal</strong><span class="short">A browser-based feedback form and a separate study of access controls in private cloud storage.</span></span>
+    <span class="expand" aria-hidden="true"></span></summary>
+    <div class="casebody"><aside><div><span class="micro eyebrow">Context</span><p>Application & cloud security coursework</p></div><div><span class="micro eyebrow">Tools</span><p>JavaScript · HTML · CSS · AWS Amplify · Amazon S3</p></div>
+    <div class="sources"><a class="textlink" href="https://github.com/AmritRajGarg/Campus_Feedback_Website">Source repository <span aria-hidden="true">↗</span></a><a class="textlink" href="https://main.d3ocvak96esh6p.amplifyapp.com/">Live portal <span aria-hidden="true">↗</span></a></div></aside>
+    <article><h3>Where does the feedback go?</h3><section><h4>Inside the browser</h4><p>The form validates the required fields, email format and feedback length. It renders the submitted text with textContent, so markup remains visible as text. Feedback exists only in the current browser session.</p></section><section><h4>A separate storage exercise</h4><p>I configured a private S3 bucket with public-access blocking, SSE-S3 encryption, versioning and disabled object ACLs. The assignment records an AccessDenied response to an anonymous read. Amplify hosts the static form independently of that bucket.</p></section><figure class="evidence"><img loading="lazy" src="assets/campus-overview.png" width="1366" height="768" alt="Campus Feedback Portal, rendered from its public HTML source."><figcaption>Campus Feedback Portal, rendered from its public HTML source.</figcaption></figure></article></div>
+    </details><details id="marketplace" class="dossier">
+    <summary><span class="thumb marketplace"><img loading="lazy" src="assets/marketplace.svg" alt=""></span>
+    <span class="project-text"><span class="micro">04 / Software development</span><strong>Desktop Marketplace</strong><span class="short">A Java Swing coursework project exploring the screens and state of a desktop marketplace.</span></span>
+    <span class="expand" aria-hidden="true"></span></summary>
+    <div class="casebody"><aside><div><span class="micro eyebrow">Context</span><p>Group capstone</p></div><div><span class="micro eyebrow">Tools</span><p>Java · Swing · Java I/O</p></div>
+    <div class="sources"><a class="textlink" href="https://github.com/AmritRajGarg/OOPS_Capstone_Project">Source repository <span aria-hidden="true">↗</span></a><a class="textlink" href="https://github.com/AmritRajGarg/OOPS_Capstone_Project/blob/main/src/app/MarketplaceApp.java">Marketplace source <span aria-hidden="true">↗</span></a></div></aside>
+    <article><h3>How does a shopping cart behave across desktop screens?</h3><section><h4>Coursework in practice</h4><p>The capstone brought together several Java interface experiments. The MarketplaceApp source contains a product model, catalogue and cart and uses CardLayout to switch between views.</p></section><section><h4>What the repository records</h4><p>The team README describes registration and file-based credentials. Source iterations explore shopping flows separately. The bidding system remains on the project’s to-do list.</p></section></article></div>
+    </details></div>
+<details class="foundations"><summary>Development foundations</summary><div class="textrows">
+<div><h3>Java practice</h3><p>Inheritance, exception handling, threads and JDBC exercises, including a student-record insert with a prepared statement.</p><a class="textlink" href="https://github.com/AmritRajGarg/Java-Basics-to-Intermediate">Browse exercises <span aria-hidden="true">↗</span></a></div>
+<div><h3>Python practice</h3><p>A text-analysis desktop exercise with a personality predictor interface and sample inputs.</p><a class="textlink" href="https://github.com/AmritRajGarg/Python_Projects">View source <span aria-hidden="true">↗</span></a></div>
+<div><h3>21 Days of Code</h3><p>Problem-solving practice through two editions of the chapter coding challenge.</p><a class="textlink" href="https://github.com/AmritRajGarg/21DaysOfCode-2024">2024 exercises <span aria-hidden="true">↗</span></a> &nbsp; <a class="textlink" href="https://github.com/AmritRajGarg/21DaysOfCode-2025">2025 exercises <span aria-hidden="true">↗</span></a></div></div></details>
+</section>
+<section id="lab" class="section lab" tabindex="-1"><div class="wrap"><p class="micro sectionline">02 / Forensics field lab</p><h2>The missing <em>sequence.</em></h2><p class="sectiondesc">Four records. Two clocks. Reconstruct a fictional timeline by correcting the timestamps and placing the events in order.</p>
+<noscript><p>Enable JavaScript to play this case.</p></noscript>
+<section id="game" class="game" hidden><div class="casebar"><span class="eyebrow">Case file</span><label for="case-select" class="visuallyhidden">Choose a case</label><select id="case-select"></select></div>
+<div class="gamecols"><div class="records"><h3>Evidence tray</h3><p>Select a record to add it to your timeline.</p><div id="tray"></div></div>
+<div class="sequence"><h3>Your timeline</h3><p>Place the earliest event first.</p><ol id="timeline"></ol></div></div>
+<p id="clocknote" class="clocknote"></p><div class="gameactions"><button class="button primary" id="check" type="button" disabled>Check sequence <span aria-hidden="true">→</span></button><button class="quietbtn" id="reset" type="button">Restart case</button><button class="quietbtn" id="hint" type="button">Show hint</button></div><div role="status" aria-live="polite" id="feedback"></div></section>
+</div></section>
+<section id="about" class="section wrap" tabindex="-1"><p class="micro sectionline">03 / Profile</p><h2>Off the <em>console.</em></h2><p class="sectiondesc">I study Cyber Security and Forensics at UPES, Dehradun. Alongside technical projects, I’ve researched incidents, mentored students and organized community initiatives.</p>
+<div class="biogrid"><aside class="indexlist"><a href="#education">Education</a><a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#recognition">Recognition</a><a href="#skills">Skills</a><a class="textlink" href="#resume">Printable résumé <span aria-hidden="true">↗</span></a></aside><div>
+<section class="biosection" id="education"><h3>Education</h3><div class="historyrow"><span class="date">2023–27</span><div><h4>B.Tech, Computer Science & Engineering</h4><strong>University of Petroleum and Energy Studies, Dehradun</strong><p>Specialization in Cyber Security and Forensics. Expected graduation in May 2027. My coursework spans computer networks, digital forensics, operating systems and application security.</p></div></div></section>
+<section class="biosection" id="experience"><h3>Experience</h3><div class="historyrow"><span class="date">In development</span><div><h4>Endpoint Detection & Response Analytics System</h4><strong>IBM Phemsoft · Academic internship project</strong><p>Vansh Tyagi, Akash Hiralal Madhesiya and I are designing an endpoint monitoring platform. The proposed architecture combines Python telemetry, a Spring Boot service and a React analyst dashboard.</p></div></div><div class="historyrow"><span class="date">Jun–Jul 2025</span><div><h4>Cybersecurity Content & Research Intern</h4><strong>InfoSec Dot · Remote</strong><p>I researched incidents including Colonial Pipeline and Mailchimp, wrote newsletters and visual explainers, and explored OSINT tools with my mentor Ganesh Gite.</p></div></div></section>
+<section class="biosection" id="leadership"><h3>Student leadership</h3><div class="historyrow"><span class="date">2025–26</span><div><h4>Board of Executives</h4><strong>UPES ACM Student Chapter</strong><p>Helped plan and run student chapter activities after serving as CSR Head and Core Member.</p></div></div><div class="historyrow"><span class="date">2024–25</span><div><h4>Lead Enabler & Senior Mentor</h4><strong>UPES Career Services</strong><p>Coordinated second-year placements with startups and government organisations through Samarth, and mentored first-year students through SRIJAN.</p></div></div><div class="historyrow"><span class="date">2024–25</span><div><h4>CSR Head</h4><strong>UPES ACM Student Chapter</strong><p>Coordinated cleanliness drives, blood donation camps and community service activities.</p></div></div><div class="historyrow"><span class="date">2024</span><div><h4>Lead Changemaker</h4><strong>UPES School of Computer Science</strong><p>Contributed to student-led social initiatives and community engagement.</p></div></div><div class="historyrow"><span class="date">2023–24</span><div><h4>Class Representative & ACM Core Member</h4><strong>UPES</strong><p>Represented my class in faculty communication and supported student chapter events.</p></div></div></section>
+<section class="biosection" id="recognition"><h3>Recognition</h3><div class="historyrow"><span class="date">2026</span><div><h4>Best Lead Enabler & Best Lead Changemaker</h4><strong>Prasasthi · UPES School of Computer Science</strong></div></div><div class="historyrow"><span class="date">2025</span><div><h4>Letter of Appreciation</h4><strong>ICACSDF</strong></div></div><div class="historyrow"><span class="date">2024</span><div><h4>Runner-up</h4><strong>Xebia Blogathon</strong></div></div><div class="historyrow"><span class="date">2024</span><div><h4>CSR Star Performer</h4><strong>UPES ACM & ACM-W</strong></div></div><div class="historyrow"><span class="date">2023</span><div><h4>Best Batch Representative</h4><strong>UPES ACM & ACM-W</strong></div></div><p class="asidecopy">I also led a Smart India Hackathon 2025 team through Round 1 and took part in the Mile2 Hackfest security challenges.</p></section>
+<section class="biosection" id="skills"><h3>Technical practice</h3><h4>Project work</h4><p>Python, Java, JavaScript, Scapy, TShark, Spring Boot, JWT, Swing, AWS Amplify and S3.</p><h4>Research & labs</h4><p>Wireshark for packet analysis. Maltego, ExifTool and Have I Been Pwned for OSINT and digital investigation.</p><h4>Current interests</h4><p>Threat detection, incident response, network defence and the way analysts interpret incomplete evidence.</p>
+<h4>Continuing education</h4><p><a class="textlink" href="https://www.linkedin.com/in/amritrajgarg/">Course and credential history on LinkedIn <span aria-hidden="true">↗</span></a></p></section></div></div>
+<details id="resume" class="resume-panel"><summary>Printable résumé</summary><article class="resume">
+  <header class="resumehead"><h3>Amrit Raj Garg</h3>
+    <p><a href="https://github.com/AmritRajGarg">github.com/Amritrajgarg</a> · <a href="https://www.linkedin.com/in/amritrajgarg/">linkedin.com/in/amritrajgarg</a> · <a href="mailto:Amrit.125545@stu.upes.ac">Amrit.125545@stu.upes.ac</a> · <a href="tel:+919123428578">+91 9123428578</a></p>
+    <button class="button primary" data-print type="button">Print / Save PDF</button>
+  </header>
+  <section>
+    <h4>PROFESSIONAL SUMMARY</h4>
+    <p>Computer Science undergraduate specializing in Cyber Security and Forensics, with experience in Python and Java development, backend systems, event and telemetry processing, SQL databases, and security analytics. Familiar with API development, containerized workflows, automated testing, and technical documentation. Interested in building reliable, secure, data-driven software and growing across software engineering, data, cloud, and cybersecurity.</p>
+  </section>
+  <section>
+    <h4>EDUCATION</h4>
+    <p><strong>UPES, Dehradun</strong> - B.Tech (Hons.), Computer Science &amp; Engineering | Aug 2023 to May 2027</p>
+    <p><strong>A.K. Gopalan Inter College</strong> - Higher Secondary Certificate | May 2022 to May 2023</p>
+    <p><strong>Sacred Heart School</strong> - Secondary School Certificate | Apr 2019 to Apr 2020</p>
+  </section>
+  <section>
+    <h4>TECHNICAL SKILLS</h4>
+    <p><strong>Programming</strong>: Python, Java, C, SQL, JavaScript, HTML/CSS</p>
+    <p><strong>Software Development</strong>: Spring Boot, Spring Security, FastAPI, REST APIs, Object-Oriented Programming</p>
+    <p><strong>Databases and Data Processing</strong>: PostgreSQL, MySQL, Redis, Apache Kafka</p>
+    <p><strong>Testing and DevOps</strong>: pytest, automated and regression testing, Git, GitHub Actions, Docker, debugging, SDLC</p>
+    <p><strong>Cybersecurity and Systems</strong>: Linux/Unix, TCP/IP, Wireshark, Zero Trust, RBAC, JWT, Sigma rules, MITRE ATT&amp;CK</p>
+  </section>
+  <section>
+    <h4>WORK EXPERIENCE</h4>
+    <p><strong>IBM, Cybersecurity Project Intern</strong> | June to July 2026</p>
+    <ul>
+      <li>Developed a telemetry-processing pipeline using FastAPI, Kafka, and Docker to collect and process endpoint security events.</li>
+      <li>Integrated Sigma-based detection rules and Isolation Forest anomaly detection to flag suspicious activity and support security analysis.</li>
+      <li>Mapped detected events to MITRE ATT&amp;CK and documented API specifications, integration workflows, and deployment procedures.</li>
+    </ul>
+    <p><strong>InfoSec Dot, Cybersecurity Research Intern</strong> | June to July 2025</p>
+    <ul>
+      <li>Researched cybersecurity threats, vulnerabilities, and incidents to support threat intelligence and technical content development.</li>
+      <li>Used Maltego, Have I Been Pwned, and ExifTool for OSINT research, exposure checks, and metadata analysis.</li>
+      <li>Analysed findings and converted technical information into structured reports, practical security guides, and tool reviews.</li>
+    </ul>
+  </section>
+  <section>
+    <h4>SELECTED PROJECTS</h4>
+    <p><strong>Zero Trust Secure Enterprise Network</strong> | Java, Spring Boot, Spring Security, JWT, MySQL, Chart.js</p>
+    <ul>
+      <li>Led a four-member team developing an enterprise access-control platform using Zero Trust principles, JWT authentication, and role-based access control.</li>
+      <li>Implemented detection logic for brute-force attempts and privilege anomalies, with defensive responses such as account lockouts and IP blocking.</li>
+      <li>Built a dashboard to visualise audit logs and security metrics for reviewing security events.</li>
+    </ul>
+    <p><strong>TraceCore 5G: Network Forensics Workbench</strong> | Python, Scapy, TShark, Starlette, ECharts</p>
+    <ul>
+      <li>Correlated 5G packet captures and system logs on a UTC timeline and used SHA-256 manifests to verify evidence integrity.</li>
+      <li>Applied ten deterministic rules to flag observable network and signalling patterns for analyst review.</li>
+      <li>Presented findings in an investigation dashboard with PDF, HTML and JSON report exports.</li>
+    </ul>
+    <p><strong>FinSight: Portfolio Analytics and Risk Insights Dashboard</strong> | Python, Pandas, SQL, Streamlit, pytest (In development)</p>
+    <ul>
+      <li>Building a data pipeline to import, validate, clean, and store historical price and portfolio data from CSV files or a documented public dataset.</li>
+      <li>Calculating portfolio allocation, returns, drawdowns, and volatility, then presenting time-series trends and risk summaries through an interactive dashboard.</li>
+      <li>Testing calculations and data-quality rules, and documenting assumptions, limitations, and reproducible setup steps.</li>
+    </ul>
+  </section>
+  <section>
+    <h4>LEADERSHIP, RECOGNITION AND CERTIFICATIONS</h4>
+    <ul>
+      <li>Best Lead Changemaker &amp; Lead Enabler Award (2026): Recognized for leadership in student mentorship, stakeholder engagement, and operational coordination across the Srijan and Samarth Social Internship programmes.</li>
+      <li>CSR Star Performer Award, Prodigy’24, UPES (2024): Recognized for contributions to social responsibility initiatives and community engagement.</li>
+      <li>2nd Place, Blogathon, Xebia Academy (2024): Secured second position for technical writing, analytical thinking, and structured problem-solving.</li>
+      <li>Certifications: Cyber Defense and Introduction to Cybersecurity, Cisco Networking Academy (2026).</li>
+    </ul>
+  </section>
+</article>
+</details>
+</section>
+<section id="contact" class="section contact" tabindex="-1"><div class="wrap"><p class="micro sectionline">04 / Contact</p><h2>Get in touch.</h2><p class="sectiondesc">For internships, research collaborations or a question about a case study, I’d love to hear from you.</p>
+<div class="contactgrid"><section><h3>Correspondence</h3><a class="textlink" href="mailto:argarg215@gmail.com">argarg215@gmail.com <span aria-hidden="true">↗</span></a><p>Dehradun, India</p><div class="socials"><a class="textlink" href="https://www.linkedin.com/in/amritrajgarg/">LinkedIn <span aria-hidden="true">↗</span></a><a class="textlink" href="https://github.com/AmritRajGarg">GitHub <span aria-hidden="true">↗</span></a><a class="textlink" href="https://www.instagram.com/amritxrg/">Instagram <span aria-hidden="true">↗</span></a><a class="textlink" href="https://www.quora.com/profile/Amrit-Raj-Garg">Quora <span aria-hidden="true">↗</span></a></div><a class="textlink" href="#resume">View my résumé <span aria-hidden="true">↗</span></a></section>
+<form id="contact-form" action="mailto:argarg215@gmail.com" method="post" enctype="text/plain"><h3>Write a note</h3><label>Your name<input name="name" required maxlength="100" autocomplete="name"></label><label>Your email<input name="email" required type="email" maxlength="250" autocomplete="email"></label><label>Message<textarea name="message" required maxlength="2200" rows="5"></textarea></label>
+<button class="button primary" type="submit">Open email draft <span aria-hidden="true">↗</span></button><p class="formnote">Review and send your message in your email app.</p><p id="form-status" role="status"></p></form></div>
+</div></section></main>
+<footer class="wrap micro"><span>Amrit Raj Garg / Signal Archive</span><a href="#home">Back to top ↑</a></footer>
+<dialog id="command" class="command" aria-labelledby="command-title"><div class="dialoghead"><span class="micro">ARG / Terminal</span><form method="dialog"><button class="ghost micro">Close ×</button></form></div><h2 id="command-title">Jump to a section</h2>
+<label for="command-input" class="micro">Filter sections</label><input id="command-input" type="search" autocomplete="off" placeholder="Try projects or contact">
+<div class="command-list"><a class="ghost" href="#home">Home →</a><a class="ghost" href="#projects">Projects →</a><a class="ghost" href="#lab">Field lab →</a><a class="ghost" href="#about">About →</a><a class="ghost" href="#contact">Contact →</a></div><p class="empty" hidden>No matching sections.</p></dialog>
+<dialog class="tunnel" id="tunnel" aria-label="Archive flythrough"><canvas id="tunnel-canvas" aria-hidden="true"></canvas><div class="tunnel-copy" aria-hidden="true">Enter the<br>archive</div><button type="button" class="ghost" id="tunnel-skip">Skip flythrough</button></dialog>
 </body></html>
