@@ -7,92 +7,32 @@ This project showcases my technical background, security interests, and hands-on
 
 ---
 
-## 👨‍💻 About Me
+Open **index.html** to explore the entire portfolio. Home, Projects, Field lab, About and Contact share one continuous document. The sticky navigation highlights the visible section. Press **/** or choose **Terminal** to find a section by name.
 
-I’m **Amrit Raj Garg**, a Computer Science student at **UPES Dehradun** with a strong focus on cybersecurity.  
-My interests revolve around understanding how systems are attacked, exploited, and defended in real-world environments.
+## Explore
 
-I actively explore:
+- The wireframe starts rotating when the page opens. It rests in a hidden tab and resumes on return. Reduced-motion mode slows the rotation, and the optional pause button keeps it still until you choose to play again.
+- Expand any of the four project dossiers inline. TraceCore 5G includes its original dashboard screenshot, architecture and validation report. Campus Feedback includes an image rendered from its public source. The Zero Trust dossier links to the team submission documenting its prototype.
+- The field lab contains three fictional timeline puzzles. Select records, account for differences between the clocks and arrange the timeline. Each case has a hint, correction feedback and a resolution. Jumping between sections preserves the current round.
+- About covers education, internships, academic work, leadership, recognition and technical practice. Expand the inline résumé and choose **Print / Save PDF** for a résumé-only print layout.
+- Contact validates the visitor’s note and opens an addressed draft in their mail app. The visitor sends the message there.
 
-- 🔐 Web Application Security  
-- 🌐 Network Security & Traffic Analysis  
-- 🕵️ OSINT Techniques  
-- 💻 Ethical Hacking Methodologies  
-- 🧠 Security Labs & CTF Challenges  
+## Edit and publish
 
-My goal is to **think like an attacker to build stronger defenses**.
+All production assets are local. Open the site directly from disk or serve the directory on a static host. To publish, place **index.html** and **assets/** together in the site's public directory. Include the other small HTML files to support previous bookmarks. For example, the old lab page redirects to **index.html#lab**, and the original TraceCore page opens its dossier at **index.html#tracecore**.
 
----
+Edit the hero in **source/hero.html**, portfolio content and section templates in **source/build.mjs**, and project data and contact email in **source/projects.mjs**. The observatory and section styles live in **assets/signal.css** and **assets/style.css**. The navigation, observatory and puzzles have separate scripts in the same directory.
 
-## 🚀 Portfolio Features
+From the portfolio directory, regenerate the finished HTML and illustrations with:
 
-This is not just a static resume — it’s an **interactive cybersecurity-styled experience**.
+    node source/build.mjs
 
-### ✨ Key Highlights
+No package installation is required. Include **source/** when distributing the editable project.
 
-- 🖥️ **Terminal-Style Hero Widget**  
-  Simulated command-line status interface
+## Source notes
 
-- 🛡️ **Technical Arsenal Section**  
-  Categorized cybersecurity, networking, tools, and programming skills
+The supplied brief, original Signal Archive HTML, [public repositories](https://github.com/AmritRajGarg), and [Zero Trust team submission](https://devpost.com/software/zero-trust-secure-enterprise-access-system) inform the portfolio. TraceCore’s test count is attributed to the project’s published validation report. The endpoint analytics project is in development. The supplied professional address is used for enquiries. Social URLs follow the owner’s brief.
 
-- 🎓 **Education Section**  
-  Academic foundation in Computer Science with security-relevant coursework
-
-- 🧠 **Threat Operations Center (Simulated AI SOC)**  
-  Interactive terminal where users can:
-  - Analyze simulated cyber threats (SQLi, XSS, DDoS, etc.)
-  - Generate red-team style security scenarios
-
-- 🚩 **Currently Exploring**  
-  Live learning focus areas in cybersecurity
-
-- 📂 **Security Projects Section**  
-  Highlights academic and technical projects including:
-  - Zero Trust Enterprise Network
-  - Online Marketplace System (Java + MySQL)
-  - This Cybersecurity Portfolio itself
-
----
-
-## 🧰 Technologies Used
-
-| Area | Stack |
-|------|------|
-| Structure | HTML5 |
-| Styling | CSS3 (Custom Dark Cyber Theme) |
-| Interactivity | Vanilla JavaScript |
-| Icons | Font Awesome |
-| Fonts | Inter & Fira Code |
-| Hosting | GitHub Pages |
-
----
-
-## 🧪 Simulated Threat Intelligence System
-
-The **Threat Operations Center** section includes a safe, front-end-only simulated system that mimics:
-
-- Threat detection explanations  
-- Security mitigation strategies  
-- Red-team scenario generation  
-
-⚠️ This is a **simulation for educational and portfolio purposes only**.  
-No real hacking tools or backend systems are used.
-
----
-
-## 📚 Education
-
-**B.Tech (Hons.) in Computer Science & Engineering**  
-University of Petroleum and Energy Studies (UPES), Dehradun  
-2023 – Present  
-
-**Relevant Focus Areas**
-- Computer Networks  
-- Operating Systems  
-- Cybersecurity Fundamentals  
-- Cryptography Basics  
-- Data Structures & Algorithms  
 
 ---
 
