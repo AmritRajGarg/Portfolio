@@ -1,6 +1,9 @@
-# Signal Archive - Amrit Raj Garg
+# Portfolio - Amrit Raj Garg
 
-[Explore the portfolio](https://amritrajgarg.github.io/Portfolio/) · [Play the Field Lab](https://amritrajgarg.github.io/Portfolio/#lab) · [View my résumé](https://amritrajgarg.github.io/Portfolio/#resume)
+**Live Site:** https://amritrajgarg.github.io/Portfolio/
+
+[Play the Field Lab](https://amritrajgarg.github.io/Portfolio/#lab)
+[View my résumé](https://amritrajgarg.github.io/Portfolio/#resume)
 
 I’m Amrit, a Computer Science undergraduate at UPES Dehradun specializing in Cyber Security and Forensics. I built **Signal Archive** around a question that runs through my work: when a system records an event, what does the evidence actually tell us?
 
