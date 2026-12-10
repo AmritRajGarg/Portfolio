@@ -1,55 +1,50 @@
-# 🛡️ Amrit Raj Garg — Cybersecurity Portfolio
+# Signal Archive — Amrit Raj Garg
 
-Welcome to my personal cybersecurity-themed portfolio website.  
-This project showcases my technical background, security interests, and hands-on learning journey in the field of **cybersecurity, ethical hacking, and network defense**.
+[Explore the portfolio](https://amritrajgarg.github.io/Portfolio/) · [Play the Field Lab](https://amritrajgarg.github.io/Portfolio/#lab) · [View my résumé](https://amritrajgarg.github.io/Portfolio/#resume)
 
-🌐 **Live Site:** https://amritrajgarg.github.io/Portfolio/
+I’m Amrit, a Computer Science undergraduate at UPES Dehradun specializing in Cyber Security and Forensics. I built **Signal Archive** around a question that runs through my work: when a system records an event, what does the evidence actually tell us?
 
----
+The portfolio is one continuous page. You can rotate the wireframe observatory, open a project dossier, and try a forensic investigation without leaving the archive. Press `/` to jump to any section.
 
-Open **index.html** to explore the entire portfolio. Home, Projects, Field lab, About and Contact share one continuous document. The sticky navigation highlights the visible section. Press **/** or choose **Terminal** to find a section by name.
+## Selected work
 
-## Explore
+| Project | What you can explore |
+| --- | --- |
+| [TraceCore 5G](https://amritrajgarg.github.io/Portfolio/#tracecore) | A network-forensics workbench that correlates 5G packet captures and system logs on a UTC timeline. The case study includes the dashboard, detection rules, evidence-integrity checks, and validation report. |
+| [Zero Trust Access](https://amritrajgarg.github.io/Portfolio/#zero-trust) | A team prototype that checks identity and role before granting access. Follow a request through authentication, authorization, and audit logging. |
+| [Campus Feedback Portal](https://amritrajgarg.github.io/Portfolio/#campus-feedback) | A client-side form that validates and safely displays feedback, paired with a separate exercise in securing private Amazon S3 storage. |
+| [Desktop Marketplace](https://amritrajgarg.github.io/Portfolio/#marketplace) | A Java Swing capstone exploring how a product catalogue and shopping cart share state across desktop screens. |
 
-- The wireframe starts rotating when the page opens. It rests in a hidden tab and resumes on return. Reduced-motion mode slows the rotation, and the optional pause button keeps it still until you choose to play again.
-- Expand any of the four project dossiers inline. TraceCore 5G includes its original dashboard screenshot, architecture and validation report. Campus Feedback includes an image rendered from its public source. The Zero Trust dossier links to the team submission documenting its prototype.
-- The field lab contains three fictional timeline puzzles. Select records, account for differences between the clocks and arrange the timeline. Each case has a hint, correction feedback and a resolution. Jumping between sections preserves the current round.
-- About covers education, internships, academic work, leadership, recognition and technical practice. Expand the inline résumé and choose **Print / Save PDF** for a résumé-only print layout.
-- Contact validates the visitor’s note and opens an addressed draft in their mail app. The visitor sends the message there.
+## Field Lab
 
-## Edit and publish
+Four records. Two clocks. Which event happened first?
 
-All production assets are local. Open the site directly from disk or serve the directory on a static host. To publish, place **index.html** and **assets/** together in the site's public directory. Include the other small HTML files to support previous bookmarks. For example, the old lab page redirects to **index.html#lab**, and the original TraceCore page opens its dossier at **index.html#tracecore**.
+The Field Lab contains three fictional cases. Each gives you timestamped records from two sources and a clue about how far one clock has drifted. Correct for the offset, arrange the records, and check your reconstruction. You can leave a case halfway through, explore a project, and return to the same puzzle.
 
-Edit the hero in **source/hero.html**, portfolio content and section templates in **source/build.mjs**, and project data and contact email in **source/projects.mjs**. The observatory and section styles live in **assets/signal.css** and **assets/style.css**. The navigation, observatory and puzzles have separate scripts in the same directory.
+## Run locally
 
-From the portfolio directory, regenerate the finished HTML and illustrations with:
+Clone or download this repository and open `index.html` in your browser. The site uses HTML, CSS, vanilla JavaScript, and the Canvas API. All runtime assets are bundled locally.
 
-    node source/build.mjs
+To edit the portfolio:
 
-No package installation is required. Include **source/** when distributing the editable project.
+| File | What it controls |
+| --- | --- |
+| `source/hero.html` | Introduction and observatory markup |
+| `source/projects.mjs` | Project descriptions, repository links, and contact email |
+| `source/resume.html` | Résumé content, rendered inline with a print layout |
+| `source/build.mjs` | Page sections, navigation, and HTML generation |
+| `assets/` | Styles, wireframe animation, game logic, and project images |
 
-## Source notes
+After editing a file in `source/`, rebuild from the repository root:
 
-The supplied brief, original Signal Archive HTML, [public repositories](https://github.com/AmritRajGarg), and [Zero Trust team submission](https://devpost.com/software/zero-trust-secure-enterprise-access-system) inform the portfolio. TraceCore’s test count is attributed to the project’s published validation report. The endpoint analytics project is in development. The supplied professional address is used for enquiries. Social URLs follow the owner’s brief.
+```bash
+node source/build.mjs
+```
 
+No package installation is required. Commit the regenerated `index.html` alongside your source changes so GitHub Pages serves the updated portfolio.
 
----
+## Get in touch
 
-## 📬 Contact
+I’m interested in internships and collaborations in network security, threat detection, and digital forensics.
 
-Interested in cybersecurity collaboration, internships, or technical discussions?
-
-- 🔗 LinkedIn: https://in.linkedin.com/in/amritrajgarg  
-- 💻 GitHub: https://github.com/AmritRajGarg  
-
----
-
-## ⚖️ License
-
-This project is open for learning and inspiration.  
-Feel free to fork and customize, but please do not impersonate or reuse personal information.
-
----
-
-### 🧠 “Breaking Systems. Securing Networks.”
+[LinkedIn](https://www.linkedin.com/in/amritrajgarg/) · [GitHub](https://github.com/AmritRajGarg) · [Contact me](https://amritrajgarg.github.io/Portfolio/#contact)
