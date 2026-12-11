@@ -1,53 +1,68 @@
-# Portfolio - Amrit Raj Garg
+# 🔐 Signal Archive
 
-**Live Site:** https://amritrajgarg.github.io/Portfolio/
+```text
+amrit@signal-archive:~$ whoami
+Amrit Raj Garg
+```
 
-[Play the Field Lab](https://amritrajgarg.github.io/Portfolio/#lab)
+**Follow the signal. Reconstruct the event.**
 
-[View my résumé](https://amritrajgarg.github.io/Portfolio/#resume)
+[**Open the live portfolio →**](https://amritrajgarg.github.io/Portfolio/)  
+[Play the Field Lab](https://amritrajgarg.github.io/Portfolio/#lab) · [View my résumé](https://amritrajgarg.github.io/Portfolio/#resume)
 
-I’m Amrit, a Computer Science undergraduate at UPES Dehradun specializing in Cyber Security and Forensics. I built **Signal Archive** around a question that runs through my work: when a system records an event, what does the evidence actually tell us?
+## System brief
 
-The portfolio is one continuous page. You can rotate the wireframe observatory, open a project dossier, and try a forensic investigation without leaving the archive. Press `/` to jump to any section.
+I’m Amrit Raj Garg, a Computer Science undergraduate at UPES Dehradun specializing in Cyber Security and Forensics. I built Signal Archive around a question that runs through my work. When a system records an event, what does the evidence actually tell us?
+
+The portfolio is one continuous page, from a rotating wireframe observatory to project dossiers and a hands-on forensic lab.
+
+## Highlights
+
+- **Explore the observatory.** Rotate the wireframe scene right on the page.
+- **Jump to any section.** Press `/` to move through the archive.
+- **Pick up where you left off.** Leave a Field Lab case to browse a project and return to the same puzzle.
+- **Read or print the résumé.** View it inline or use the print layout.
 
 ## Selected work
 
 | Project | What you can explore |
 | --- | --- |
-| [TraceCore 5G](https://amritrajgarg.github.io/Portfolio/#tracecore) | A network-forensics workbench that correlates 5G packet captures and system logs on a UTC timeline. The case study includes the dashboard, detection rules, evidence-integrity checks, and validation report. |
+| [TraceCore 5G](https://amritrajgarg.github.io/Portfolio/#tracecore) | A network-forensics workbench that correlates 5G packet captures and system logs on a UTC timeline. The case study covers the dashboard, detection rules, evidence-integrity checks, and validation report. |
 | [Zero Trust Access](https://amritrajgarg.github.io/Portfolio/#zero-trust) | A team prototype that checks identity and role before granting access. Follow a request through authentication, authorization, and audit logging. |
-| [Campus Feedback Portal](https://amritrajgarg.github.io/Portfolio/#campus-feedback) | A client-side form that validates and safely displays feedback, paired with a separate exercise in securing private Amazon S3 storage. |
+| [Campus Feedback Portal](https://amritrajgarg.github.io/Portfolio/#campus-feedback) | A client-side form that validates and safely displays feedback, alongside a separate exercise in securing private Amazon S3 storage. |
 | [Desktop Marketplace](https://amritrajgarg.github.io/Portfolio/#marketplace) | A Java Swing capstone exploring how a product catalogue and shopping cart share state across desktop screens. |
 
 ## Field Lab
 
-Four records. Two clocks. Which event happened first?
+**Four records. Two clocks. Which event happened first?**
 
-The Field Lab contains three fictional cases. Each gives you timestamped records from two sources and a clue about how far one clock has drifted. Correct for the offset, arrange the records, and check your reconstruction. You can leave a case halfway through, explore a project, and return to the same puzzle.
+Work through three fictional forensic cases. Each gives you timestamped records from two sources and a clue about how far one clock has drifted. Correct for the offset, put the records in order, and check your reconstruction.
 
-## Run locally
+## Tech stack
 
-Clone or download this repository and open `index.html` in your browser. The site uses HTML, CSS, vanilla JavaScript, and the Canvas API. All runtime assets are bundled locally.
+![HTML](https://img.shields.io/badge/HTML-21262D?style=flat-square&logo=html5&logoColor=FF8A65) ![CSS](https://img.shields.io/badge/CSS-21262D?style=flat-square) ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla%20JavaScript-21262D?style=flat-square&logo=javascript&logoColor=F7DF1E) ![Canvas API](https://img.shields.io/badge/Canvas%20API-21262D?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-21262D?style=flat-square&logo=nodedotjs&logoColor=83CD29) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21262D?style=flat-square&logo=github&logoColor=white)
 
-To edit the portfolio:
+## Run locally and deploy
 
-| File | What it controls |
+Clone or download this repository, then open `index.html` in your browser. All runtime assets are bundled locally. No package installation is required.
+
+| File or directory | What it controls |
 | --- | --- |
 | `source/hero.html` | Introduction and observatory markup |
 | `source/projects.mjs` | Project descriptions, repository links, and contact email |
-| `source/resume.html` | Résumé content, rendered inline with a print layout |
+| `source/resume.html` | Inline résumé content and print layout |
 | `source/build.mjs` | Page sections, navigation, and HTML generation |
 | `assets/` | Styles, wireframe animation, game logic, and project images |
 
-After editing a file in `source/`, rebuild from the repository root:
+After editing a file in `source/`, rebuild from the repository root.
 
 ```bash
 node source/build.mjs
 ```
 
-No package installation is required. Commit the regenerated `index.html` alongside your source changes so GitHub Pages serves the updated portfolio.
+Commit the regenerated `index.html` alongside your source changes so GitHub Pages serves the updated portfolio.
 
-## Get in touch
+## Connect
 
 I’m interested in internships and collaborations in network security, threat detection, and digital forensics.
 
